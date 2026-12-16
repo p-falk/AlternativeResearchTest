@@ -1,578 +1,237 @@
+I corrected “Edward Coke” to **Richard Coke**, the Texas governor who lived from 1829 to 1897. ([texaspolitics.utexas.edu](https://texaspolitics.utexas.edu/archive/html/exec/governors/01.html?utm_source=openai))
+
+Replace your `index.html` with this complete quiz:
+
+```html
 <!doctype html>
 <html lang="en">
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <title>Alternative Research Finder</title>
+  <title>What kind of researcher have you been lately?</title>
   <style>
-    :root {
-      font-family: system-ui, sans-serif;
-      color: #18211f;
-      background: #f3f6f4;
-    }
-
-    * { box-sizing: border-box; }
-
     body {
-      margin: 0;
-      padding: 32px 16px;
+      max-width: 760px;
+      margin: 40px auto;
+      padding: 0 18px;
+      font: 17px/1.55 system-ui, sans-serif;
+      color: #222;
+      background: #f7f5f0;
     }
-
-    main {
-      max-width: 720px;
-      margin: 0 auto;
-      padding: 32px;
-      background: white;
-      border-radius: 18px;
-      box-shadow: 0 8px 32px #17251e12;
-    }
-
-    h1 { margin-top: 0; }
-    .intro { color: #52615b; line-height: 1.6; }
-
-    .progress-track {
-      height: 8px;
-      margin: 24px 0 8px;
-      overflow: hidden;
-      background: #e6ece8;
-      border-radius: 99px;
-    }
-
-    .progress-bar {
-      height: 100%;
-      background: #18794e;
-      transition: width 180ms ease;
-    }
-
-    #progress-label {
-      color: #52615b;
-      font-size: 0.9rem;
-    }
-
-    .answers {
-      display: grid;
-      gap: 12px;
-      margin: 24px 0;
-    }
-
-    .answer {
-      width: 100%;
-      padding: 16px;
-      border: 2px solid #dce5df;
+    h1 { line-height: 1.15; }
+    .intro { color: #555; }
+    fieldset {
+      margin: 22px 0;
+      padding: 18px;
+      border: 1px solid #ddd;
       border-radius: 12px;
       background: white;
-      color: inherit;
-      font: inherit;
-      text-align: left;
+    }
+    legend { padding: 0 6px; font-weight: 700; }
+    label {
+      display: block;
+      margin: 10px 0;
       cursor: pointer;
     }
-
-    .answer:hover,
-    .answer[aria-pressed="true"] {
-      border-color: #18794e;
-      background: #f1f8f4;
-    }
-
-    .controls {
-      display: flex;
-      justify-content: space-between;
-      gap: 12px;
-      margin-top: 24px;
-    }
-
-    .control-button {
-      padding: 12px 18px;
+    input { margin-right: 8px; }
+    button {
+      padding: 12px 20px;
       border: 0;
-      border-radius: 10px;
-      background: #18794e;
+      border-radius: 8px;
+      background: #284f46;
       color: white;
-      font: inherit;
-      font-weight: 650;
+      font-size: 16px;
       cursor: pointer;
     }
-
-    .control-button.secondary {
-      border: 1px solid #cbd7cf;
-      background: white;
-      color: #18211f;
-    }
-
-    .control-button:disabled {
-      opacity: 0.45;
-      cursor: not-allowed;
-    }
-
-    .result-card {
-      margin-top: 20px;
+    #result {
+      display: none;
+      margin-top: 24px;
       padding: 20px;
-      border-left: 5px solid #18794e;
-      border-radius: 10px;
-      background: #f1f8f4;
-      line-height: 1.6;
+      border-radius: 12px;
+      background: #e6eee9;
     }
-
-    .result-card h2 { margin-top: 0; }
-
-    @media (max-width: 520px) {
-      main { padding: 22px; }
-    }
+    #message { color: #8b2e20; }
   </style>
 </head>
 <body>
-  <main>
-    <h1>What kind of alternative research could suit you?</h1>
-    <p class="intro">
-      Answer ten questions about how you currently work. Your result will
-      suggest a research approach that offers a useful contrast to your usual
-      way of doing research. There are no right or wrong answers.
-    </p>
+  <h1>What kind of researcher have you been lately?</h1>
+  <p class="intro">Ten questions about your research habits, your month, and your questionable choices. Pick one answer for each.</p>
 
-    <div class="progress-track" aria-hidden="true">
-      <div class="progress-bar" id="progress-bar"></div>
-    </div>
-    <p id="progress-label" aria-live="polite"></p>
-    <section id="quiz"></section>
-  </main>
+  <form id="quiz"></form>
+  <p id="message" role="alert"></p>
+  <button id="submit" type="button">Get my result</button>
+
+  <section id="result" aria-live="polite">
+    <h2 id="resultTitle"></h2>
+    <p id="resultText"></p>
+  </section>
 
   <script>
-    const approaches = {
-      citizenScience: {
-        title: "Citizen science",
-        summary:
-          "Involve members of the public in activities such as gathering observations, classifying data or helping monitor a phenomenon.",
-        firstStep:
-          "Choose a research task that volunteers can do reliably, then design clear instructions and a way to check data quality.",
-        contrast:
-          "This can bring in more observations and public involvement, but it takes planning, training and ongoing communication."
-      },
-      participatory: {
-        title: "Participatory research",
-        summary:
-          "Work with the people affected by an issue as active research partners, not only as study participants.",
-        firstStep:
-          "Invite potential partners to help shape the research question, methods or interpretation from the beginning.",
-        contrast:
-          "Sharing decisions can make research more relevant, but it may take longer and require you to share control."
-      },
-      openScience: {
-        title: "Open science",
-        summary:
-          "Make research methods, materials, data or findings more accessible so others can examine, reuse or build on them.",
-        firstStep:
-          "Pick one output you can responsibly share, and prepare documentation that helps other people understand and use it.",
-        contrast:
-          "Openness can improve transparency and reuse, but privacy, consent, sensitive data and intellectual property need careful attention."
-      },
-      interdisciplinary: {
-        title: "Interdisciplinary research",
-        summary:
-          "Combine ideas, methods or expertise from different academic disciplines to investigate a question from several angles.",
-        firstStep:
-          "Find a researcher from another field who sees the problem differently, then agree on a shared question and vocabulary.",
-        contrast:
-          "Different perspectives can reveal new insights, but methods and assumptions may take time to reconcile."
-      },
-      actionResearch: {
-        title: "Action research",
-        summary:
-          "Study a real-world issue while working with people to try, evaluate and improve a practical response.",
-        firstStep:
-          "Choose a setting where people are ready to work on a problem, and plan a small cycle of action, observation and reflection.",
-        contrast:
-          "This approach connects research with practical change, but it can be harder to separate the effects of an intervention."
-      },
-      independent: {
-        title: "Independent research",
-        summary:
-          "Develop a research project outside the usual university or institutional structure, using alternative networks and resources.",
-        firstStep:
-          "Define a focused question, identify the expertise and resources you need, and connect with people who can review your work.",
-        contrast:
-          "You may gain flexibility, but access to facilities, funding, peer feedback and institutional support can be limited."
-      },
-      replication: {
-        title: "Replication and verification research",
-        summary:
-          "Repeat or independently check earlier research to see whether its findings hold up across methods, data or settings.",
-        firstStep:
-          "Find an important study where the methods and materials are available, then plan a transparent attempt to reproduce or verify it.",
-        contrast:
-          "Checking existing findings can strengthen the evidence base, though replication may be less novel and can be difficult to publish."
-      },
-      speculative: {
-        title: "Speculative or high-risk research",
-        summary:
-          "Explore unconventional questions or early ideas that may not have predictable outcomes or immediate applications.",
-        firstStep:
-          "Write down a bold but testable question, then design a small experiment or thought exercise that could challenge your assumptions.",
-        contrast:
-          "This can open up unexpected directions, but results may be uncertain and harder to justify to conventional reviewers."
-      },
-      communityLed: {
-        title: "Community-led research",
-        summary:
-          "Let a community help set the research priorities and guide how the work is designed, conducted and shared.",
-        firstStep:
-          "Start by listening to a community’s concerns and asking what knowledge would be useful to them.",
-        contrast:
-          "Community priorities can make research more accountable, but trust-building and shared governance take time."
-      },
-      publicScholarship: {
-        title: "Public scholarship",
-        summary:
-          "Develop research with public audiences through accessible writing, events, media, dialogue or creative formats.",
-        firstStep:
-          "Choose one group you want to reach and create a way for them to engage with the research and respond to it.",
-        contrast:
-          "Public engagement can broaden discussion, but accessible communication takes effort and should not oversimplify the evidence."
-      }
-    };
-
     const questions = [
       {
-        text: "Who usually has the most influence over the research question?",
-        options: [
-          {
-            approach: "communityLed",
-            text: "I or my academic team usually set it. I could let a community help choose what gets studied."
-          },
-          {
-            approach: "participatory",
-            text: "I define the question before involving participants. I could develop it together with research partners."
-          },
-          {
-            approach: "interdisciplinary",
-            text: "The question usually comes from my own field. I could bring in another discipline to reshape it."
-          },
-          {
-            approach: "speculative",
-            text: "I focus on established questions. I could explore a more unconventional one."
-          }
+        question: "A research project with “uncertain outcomes” sounds…",
+        answers: [
+          ["Too risky! I prefer a clear plan and a likely result.", "careful"],
+          ["Interesting, if there’s a sensible way to test it.", "collaborative"],
+          ["Like how I always do research. Head-first!", "curious"],
+          ["Sigh. That’s the title of my autobiography.", "chaotic"]
         ]
       },
       {
-        text: "Who usually contributes to collecting or interpreting your research?",
-        options: [
-          {
-            approach: "citizenScience",
-            text: "A small research team does most of it. I could involve volunteers in a clearly defined task."
-          },
-          {
-            approach: "participatory",
-            text: "Participants provide information, but rarely help interpret it. I could involve them as research partners."
-          },
-          {
-            approach: "interdisciplinary",
-            text: "People from my own discipline do most of the work. I could collaborate across fields."
-          },
-          {
-            approach: "independent",
-            text: "My work depends on institutional colleagues. I could build a wider, independent research network."
-          }
+        question: "At the Djuönäset kick-off, if somebody asks you to bring “some Coke” to the sauna, you bring…",
+        answers: [
+          ["Coca-Cola.", "careful"],
+          ["Pepsi-Cola.", "collaborative"],
+          ["Cocaine.", "chaotic"],
+          ["The body of the late Texas Governor Richard Coke (1829–1897).", "curious"]
         ]
       },
       {
-        text: "How do you usually share your methods, materials or findings?",
-        options: [
-          {
-            approach: "openScience",
-            text: "They are mainly shared through formal publications. I could make more of the research process openly available."
-          },
-          {
-            approach: "publicScholarship",
-            text: "I mostly write for academic readers. I could share the work in a public-facing format."
-          },
-          {
-            approach: "citizenScience",
-            text: "Research materials stay within the team. I could create resources that volunteers can use."
-          },
-          {
-            approach: "communityLed",
-            text: "I decide how findings are shared. I could ask the community what formats and audiences matter to them."
-          }
+        question: "When choosing a research question, you usually…",
+        answers: [
+          ["Start with what your field says is important.", "careful"],
+          ["Combine a few MKV buzzwords: mediatization, datafication, temporality, public media…", "curious"],
+          ["Follow a very specific curiosity you had since yesterday.", "collaborative"],
+          ["Wait for the Research Question to choose you!", "chaotic"]
         ]
       },
       {
-        text: "What usually happens after you identify a problem?",
-        options: [
-          {
-            approach: "actionResearch",
-            text: "I study it and publish the findings. I could work with people to test and improve a practical response."
-          },
-          {
-            approach: "speculative",
-            text: "I choose a well-established problem. I could investigate a less predictable or overlooked possibility."
-          },
-          {
-            approach: "communityLed",
-            text: "I decide which problems deserve attention. I could let a community set the priority."
-          },
-          {
-            approach: "independent",
-            text: "I look for an established institution to lead the work. I could explore a project outside that structure."
-          }
+        question: "When faced with an ethical dilemma in your research, you…",
+        answers: [
+          ["Follow your institution’s ethics guidelines and seek advice if unsure.", "careful"],
+          ["Discuss it with the people affected and adjust the research together.", "collaborative"],
+          ["Say, “It’s easier to ask forgiveness than permission,” and go ahead anyway.", "chaotic"],
+          ["Ask the data what it thinks—and respect its boundaries.", "curious"]
         ]
       },
       {
-        text: "How do you usually work with people affected by the topic?",
-        options: [
-          {
-            approach: "participatory",
-            text: "I mainly recruit them as participants. I could involve them in designing the research."
-          },
-          {
-            approach: "communityLed",
-            text: "I consult them after the project is planned. I could let them help set its direction."
-          },
-          {
-            approach: "publicScholarship",
-            text: "I share results after the study is finished. I could invite public discussion during the work."
-          },
-          {
-            approach: "actionResearch",
-            text: "I observe the issue from a distance. I could collaborate on trying a practical change."
-          }
+        question: "What’s your preferred reference-management tool?",
+        answers: [
+          ["Zotero.", "careful"],
+          ["EndNote.", "collaborative"],
+          ["My co-authors.", "curious"],
+          ["Flashback Forum.", "chaotic"]
         ]
       },
       {
-        text: "How do you usually respond to an influential study in your field?",
-        options: [
-          {
-            approach: "replication",
-            text: "I use its findings as a starting point. I could independently check whether the results hold up."
-          },
-          {
-            approach: "openScience",
-            text: "I read the published conclusions. I could examine or share the underlying methods and materials."
-          },
-          {
-            approach: "interdisciplinary",
-            text: "I interpret it through my own field. I could ask how another discipline would assess it."
-          },
-          {
-            approach: "speculative",
-            text: "I build on its main assumptions. I could test a less conventional explanation."
-          }
+        question: "If you didn’t work at Södertörn, where would you prefer to work?",
+        answers: [
+          ["At a world-leading international university—preferably Harvard, Yale or Oxford.", "careful"],
+          ["In a community-led research environment where affected people help shape the research.", "collaborative"],
+          ["Anywhere but academia.", "curious"],
+          ["I don’t really work at Södertörn. I just show up sometimes and collect my salary at the end of the month.", "chaotic"]
         ]
       },
       {
-        text: "Where does most of your research support come from?",
-        options: [
-          {
-            approach: "independent",
-            text: "My work relies on a university or research institution. I could try a small project outside that structure."
-          },
-          {
-            approach: "communityLed",
-            text: "Institutions or funders mostly set the priorities. I could start with a community-defined question."
-          },
-          {
-            approach: "citizenScience",
-            text: "A professional team carries out the work. I could explore whether volunteers can contribute."
-          },
-          {
-            approach: "interdisciplinary",
-            text: "Support and expertise come from one field. I could build a project across disciplines."
-          }
+        question: "At the MKV Research Day, when someone challenges your research method, you…",
+        answers: [
+          ["Explain why it’s standard practice. You are not wrong.", "careful"],
+          ["Consider whether their criticism could improve the study.", "collaborative"],
+          ["Retreat under the table and, once again, consider leaving academia.", "chaotic"],
+          ["As a distraction, unleash your most sinister clown laugh.", "curious"]
         ]
       },
       {
-        text: "How predictable are the outcomes you aim for?",
-        options: [
-          {
-            approach: "speculative",
-            text: "I prefer projects with a clear expected result. I could try a small project with a genuinely uncertain outcome."
-          },
-          {
-            approach: "actionResearch",
-            text: "I mainly aim to explain what is happening. I could combine explanation with testing a response."
-          },
-          {
-            approach: "replication",
-            text: "I focus on new findings. I could take time to check whether an existing result is reliable."
-          },
-          {
-            approach: "participatory",
-            text: "I set the plan and expected outcomes early. I could let research partners shape them as the work develops."
-          }
+        question: "How do you feel about sharing unfinished research at the MKV Research Day?",
+        answers: [
+          ["I’d rather wait until it’s ready for publication.", "careful"],
+          ["I’m happy to share a draft with trusted colleagues.", "collaborative"],
+          ["If I didn’t share unfinished work, I’d have nothing to share.", "curious"],
+          ["For my colleagues’ health, HR has asked me not to share my research.", "chaotic"]
         ]
       },
       {
-        text: "Who usually decides what happens to the findings?",
-        options: [
-          {
-            approach: "communityLed",
-            text: "My research team decides. I could share decisions with the community connected to the topic."
-          },
-          {
-            approach: "openScience",
-            text: "Findings are mainly available to subscribers or colleagues. I could make appropriate outputs easier to access."
-          },
-          {
-            approach: "publicScholarship",
-            text: "I leave communication to academic publications. I could create a format for wider public discussion."
-          },
-          {
-            approach: "participatory",
-            text: "I interpret the findings myself. I could ask research partners to help make sense of them."
-          }
+        question: "If you were handling the SEK 40 million from the Swedish Research Council earmarked for MKV’s Centre of Excellence, you could…",
+        answers: [
+          ["Follow the approved plan, investing in the research, people and infrastructure it promises.", "careful"],
+          ["Set aside funding for bold, unconventional research that still fits MKV’s mission.", "curious"],
+          ["Put it in a hidden Cayman Islands account… for “safekeeping.”", "chaotic"],
+          ["Build “Excellence of Center,” an arena devoted to celebrating how excellent the Center chocolate bar is.", "collaborative"]
         ]
       },
       {
-        text: "Which change would most challenge your usual research routine?",
-        options: [
-          {
-            approach: "citizenScience",
-            text: "Letting non-specialists help gather or classify research data."
-          },
-          {
-            approach: "replication",
-            text: "Spending time checking someone else’s important findings."
-          },
-          {
-            approach: "actionResearch",
-            text: "Working with people to change a real-world practice while studying it."
-          },
-          {
-            approach: "independent",
-            text: "Starting a focused project without relying on a conventional institution."
-        }
+        question: "Thinking about the past month, how has research been going for you?",
+        answers: [
+          ["Productive and on track, as usual.", "careful"],
+          ["Challenging and full of setbacks, as usual.", "collaborative"],
+          ["I’ve been spending too much time stealing cars and robbing drug dealers in GTA VI.", "curious"],
+          ["I’ve been spending too much time stealing cars and robbing drug dealers. (This is a joke, right?)", "chaotic"]
         ]
       }
     ];
 
-    const answers = Array(questions.length).fill(null);
-    let currentQuestion = 0;
-
-    const quiz = document.getElementById("quiz");
-    const progressBar = document.getElementById("progress-bar");
-    const progressLabel = document.getElementById("progress-label");
-
-    function renderQuestion() {
-      const question = questions[currentQuestion];
-      const selected = answers[currentQuestion];
-
-      progressBar.style.width =
-        `${((currentQuestion + 1) / questions.length) * 100}%`;
-      progressLabel.textContent =
-        `Question ${currentQuestion + 1} of ${questions.length}`;
-
-      quiz.innerHTML = `
-        <h2>${question.text}</h2>
-        <div class="answers">
-          ${question.options.map((option, index) => `
-            <button
-              class="answer"
-              type="button"
-              data-index="${index}"
-              aria-pressed="${selected === index}">
-              ${option.text}
-            </button>
-          `).join("")}
-        </div>
-        <div class="controls">
-          <button
-            class="control-button secondary"
-            id="back"
-            type="button"
-            ${currentQuestion === 0 ? "disabled" : ""}>
-            Back
-          </button>
-          <button
-            class="control-button"
-            id="next"
-            type="button"
-            ${selected === null ? "disabled" : ""}>
-            ${currentQuestion === questions.length - 1 ? "See my result" : "Next"}
-          </button>
-        </div>
-      `;
-    }
-
-    function showResult() {
-      const scores = {};
-
-      for (const approach of Object.keys(approaches)) {
-        scores[approach] = 0;
+    const results = {
+      careful: {
+        title: "The Careful Institution-Builder",
+        text: "You like a clear plan, good process and research that can actually be delivered. Someone has to keep the project on the rails—and you brought a spreadsheet."
+      },
+      collaborative: {
+        title: "The Collaborative Trouble-Shooter",
+        text: "You value dialogue, shared decisions and colleagues who can make a good idea better. Your research works best when more than one person has a say."
+      },
+      curious: {
+        title: "The Curiosity-Led Maverick",
+        text: "You’re drawn to unusual questions and bold ideas. You may not know exactly where the research is going, but you’re very interested in finding out."
+      },
+      chaotic: {
+        title: "The Academic Chaos Agent",
+        text: "You keep research unpredictable—and occasionally make everyone wonder whether this is still a quiz or an incident report. Please keep the chaos ethical and hypothetical."
       }
+    };
 
-      answers.forEach((answerIndex, questionIndex) => {
-        const chosenOption = questions[questionIndex].options[answerIndex];
-        scores[chosenOption.approach]++;
+    const form = document.getElementById("quiz");
+
+    questions.forEach((item, index) => {
+      const fieldset = document.createElement("fieldset");
+      const legend = document.createElement("legend");
+      legend.textContent = `${index + 1}. ${item.question}`;
+      fieldset.appendChild(legend);
+
+      item.answers.forEach(([answer], answerIndex) => {
+        const label = document.createElement("label");
+        const radio = document.createElement("input");
+        radio.type = "radio";
+        radio.name = `q${index}`;
+        radio.value = answerIndex;
+        label.appendChild(radio);
+        label.appendChild(document.createTextNode(answer));
+        fieldset.appendChild(label);
       });
 
-      const highestScore = Math.max(...Object.values(scores));
-      const tiedApproaches = Object.keys(scores).filter(
-        approach => scores[approach] === highestScore
-      );
+      form.appendChild(fieldset);
+    });
 
-      // Break a tie using the most recent answer that matches a top result.
-      const winner = [...answers]
-        .map((answerIndex, questionIndex) =>
-          questions[questionIndex].options[answerIndex].approach
-        )
-        .reverse()
-        .find(approach => tiedApproaches.includes(approach));
+    document.getElementById("submit").addEventListener("click", () => {
+      const scores = { careful: 0, collaborative: 0, curious: 0, chaotic: 0 };
+      let unanswered = false;
 
-      const result = approaches[winner];
+      questions.forEach((item, index) => {
+        const selected = form.querySelector(`input[name="q${index}"]:checked`);
+        if (!selected) {
+          unanswered = true;
+        } else {
+          const answer = item.answers[Number(selected.value)];
+          scores[answer[1]]++;
+        }
+      });
 
-      progressBar.style.width = "100%";
-      progressLabel.textContent = "Your result";
-
-      quiz.innerHTML = `
-        <div class="result-card" aria-live="polite">
-          <h2>A contrasting approach to explore: ${result.title}</h2>
-          <p>${result.summary}</p>
-          <p><strong>A first step:</strong> ${result.firstStep}</p>
-          <p><strong>What to consider:</strong> ${result.contrast}</p>
-          <p>
-            This approach was suggested by ${highestScore} of your answers.
-            Treat it as an idea to explore—not a scientific assessment or a
-            prescription.
-          </p>
-        </div>
-        <div class="controls">
-          <button
-            class="control-button secondary"
-            id="restart"
-            type="button">
-            Start again
-          </button>
-        </div>
-      `;
-    }
-
-    quiz.addEventListener("click", event => {
-      const answerButton = event.target.closest(".answer");
-
-      if (answerButton) {
-        answers[currentQuestion] = Number(answerButton.dataset.index);
-        renderQuestion();
+      const message = document.getElementById("message");
+      if (unanswered) {
+        message.textContent = "Please answer all ten questions first.";
         return;
       }
 
-      if (event.target.id === "back" && currentQuestion > 0) {
-        currentQuestion--;
-        renderQuestion();
-      }
+      message.textContent = "";
+      const highest = Math.max(...Object.values(scores));
+      const tied = Object.keys(scores).filter(type => scores[type] === highest);
+      const winner = tied[Math.floor(Math.random() * tied.length)];
 
-      if (event.target.id === "next" && answers[currentQuestion] !== null) {
-        if (currentQuestion < questions.length - 1) {
-          currentQuestion++;
-          renderQuestion();
-        } else {
-          showResult();
-        }
-      }
-
-      if (event.target.id === "restart") {
-        answers.fill(null);
-        currentQuestion = 0;
-        renderQuestion();
-      }
+      document.getElementById("resultTitle").textContent = results[winner].title;
+      document.getElementById("resultText").textContent = results[winner].text;
+      document.getElementById("result").style.display = "block";
+      document.getElementById("result").scrollIntoView({ behavior: "smooth" });
     });
-
-    renderQuestion();
   </script>
 </body>
 </html>
+```
