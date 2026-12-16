@@ -3,7 +3,7 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <title>Alternative Research Funding Finder</title>
+  <title>Alternative Research Finder</title>
   <style>
     :root {
       font-family: system-ui, sans-serif;
@@ -67,7 +67,8 @@
       cursor: pointer;
     }
 
-    .answer:hover, .answer[aria-pressed="true"] {
+    .answer:hover,
+    .answer[aria-pressed="true"] {
       border-color: #18794e;
       background: #f1f8f4;
     }
@@ -118,13 +119,14 @@
   </style>
 </head>
 <body>
-  <main id="app">
-    <h1>Alternative Research Funding Finder</h1>
+  <main>
+    <h1>What kind of alternative research could suit you?</h1>
     <p class="intro">
-      Answer ten questions to find a funding approach that may fit your
-      research, goals and working style. Choose the answer closest to your
-      situation.
+      Answer ten questions about how you currently work. Your result will
+      suggest a research approach that offers a useful contrast to your usual
+      way of doing research. There are no right or wrong answers.
     </p>
+
     <div class="progress-track" aria-hidden="true">
       <div class="progress-bar" id="progress-bar"></div>
     </div>
@@ -133,167 +135,308 @@
   </main>
 
   <script>
-    const routes = {
-      crowdfunding: {
-        title: "Crowdfunding",
-        summary: "Raise many small contributions by telling a clear, compelling story about your research.",
-        firstStep: "Describe the research in plain language, set a specific fundraising goal, and plan how you will update supporters.",
-        watchout: "Campaigns take time to promote, and public interest does not guarantee funding."
+    const approaches = {
+      citizenScience: {
+        title: "Citizen science",
+        summary:
+          "Involve members of the public in activities such as gathering observations, classifying data or helping monitor a phenomenon.",
+        firstStep:
+          "Choose a research task that volunteers can do reliably, then design clear instructions and a way to check data quality.",
+        contrast:
+          "This can bring in more observations and public involvement, but it takes planning, training and ongoing communication."
       },
-      foundations: {
-        title: "Philanthropic foundations",
-        summary: "Seek support from a foundation whose mission closely matches your research.",
-        firstStep: "Find foundations that fund your topic, location or intended beneficiaries, then check their eligibility and application process.",
-        watchout: "A strong mission match matters; confirm any limits on overhead, deliverables or publication."
+      participatory: {
+        title: "Participatory research",
+        summary:
+          "Work with the people affected by an issue as active research partners, not only as study participants.",
+        firstStep:
+          "Invite potential partners to help shape the research question, methods or interpretation from the beginning.",
+        contrast:
+          "Sharing decisions can make research more relevant, but it may take longer and require you to share control."
       },
-      grants: {
-        title: "Nontraditional and independent grants",
-        summary: "Look for grants from independent funders, research charities, or smaller specialist programmes.",
-        firstStep: "Build a short list of funders that support your field and prepare a concise proposal with a clear budget and research plan.",
-        watchout: "Deadlines, eligibility rules and review cycles can make this route slow."
+      openScience: {
+        title: "Open science",
+        summary:
+          "Make research methods, materials, data or findings more accessible so others can examine, reuse or build on them.",
+        firstStep:
+          "Pick one output you can responsibly share, and prepare documentation that helps other people understand and use it.",
+        contrast:
+          "Openness can improve transparency and reuse, but privacy, consent, sensitive data and intellectual property need careful attention."
       },
-      industry: {
-        title: "Industry partnership",
-        summary: "Work with a company or industry partner that has a real need your research could address.",
-        firstStep: "Identify a partner with a shared research interest and agree on scope, funding, publication rights and intellectual property.",
-        watchout: "Agree on independence and publication terms before work begins."
+      interdisciplinary: {
+        title: "Interdisciplinary research",
+        summary:
+          "Combine ideas, methods or expertise from different academic disciplines to investigate a question from several angles.",
+        firstStep:
+          "Find a researcher from another field who sees the problem differently, then agree on a shared question and vocabulary.",
+        contrast:
+          "Different perspectives can reveal new insights, but methods and assumptions may take time to reconcile."
       },
-      impact: {
-        title: "Impact investment or venture philanthropy",
-        summary: "Explore mission-driven investment when your research could lead to a scalable product, service or measurable outcome.",
-        firstStep: "Explain the impact you aim to create, how it could be measured, and what a sustainable model might look like.",
-        watchout: "Investment often comes with expectations about growth, measurable results or a route to financial sustainability."
+      actionResearch: {
+        title: "Action research",
+        summary:
+          "Study a real-world issue while working with people to try, evaluate and improve a practical response.",
+        firstStep:
+          "Choose a setting where people are ready to work on a problem, and plan a small cycle of action, observation and reflection.",
+        contrast:
+          "This approach connects research with practical change, but it can be harder to separate the effects of an intervention."
       },
-      prizes: {
-        title: "Prizes and research challenges",
-        summary: "Compete for funding or recognition by solving a defined problem or demonstrating a result.",
-        firstStep: "Search for challenges that match your research stage, and check what proof, prototype or deliverable is required.",
-        watchout: "A prize may fund a specific milestone rather than provide ongoing support."
+      independent: {
+        title: "Independent research",
+        summary:
+          "Develop a research project outside the usual university or institutional structure, using alternative networks and resources.",
+        firstStep:
+          "Define a focused question, identify the expertise and resources you need, and connect with people who can review your work.",
+        contrast:
+          "You may gain flexibility, but access to facilities, funding, peer feedback and institutional support can be limited."
       },
-      membership: {
-        title: "Membership and patronage",
-        summary: "Build a community of recurring supporters who value your work and want to follow its progress.",
-        firstStep: "Decide what regular updates or public benefits you can offer without promising results you cannot control.",
-        watchout: "This route depends on maintaining a relationship with supporters over time."
+      replication: {
+        title: "Replication and verification research",
+        summary:
+          "Repeat or independently check earlier research to see whether its findings hold up across methods, data or settings.",
+        firstStep:
+          "Find an important study where the methods and materials are available, then plan a transparent attempt to reproduce or verify it.",
+        contrast:
+          "Checking existing findings can strengthen the evidence base, though replication may be less novel and can be difficult to publish."
       },
-      consulting: {
-        title: "Consulting or contract research",
-        summary: "Earn income by applying your expertise to a client’s question or research need.",
-        firstStep: "Define a service you can provide, who might pay for it, and how you will protect time for your own research.",
-        watchout: "Client work can shift your time and priorities away from independent research."
+      speculative: {
+        title: "Speculative or high-risk research",
+        summary:
+          "Explore unconventional questions or early ideas that may not have predictable outcomes or immediate applications.",
+        firstStep:
+          "Write down a bold but testable question, then design a small experiment or thought exercise that could challenge your assumptions.",
+        contrast:
+          "This can open up unexpected directions, but results may be uncertain and harder to justify to conventional reviewers."
       },
-      consortium: {
-        title: "Consortium or pooled funding",
-        summary: "Join universities, public-interest groups or other organisations to pursue a shared project and combine resources.",
-        firstStep: "Find potential partners with complementary expertise and agree on a shared goal, roles and decision-making.",
-        watchout: "Partnerships take coordination, and decisions may be shared across several organisations."
+      communityLed: {
+        title: "Community-led research",
+        summary:
+          "Let a community help set the research priorities and guide how the work is designed, conducted and shared.",
+        firstStep:
+          "Start by listening to a community’s concerns and asking what knowledge would be useful to them.",
+        contrast:
+          "Community priorities can make research more accountable, but trust-building and shared governance take time."
       },
-      community: {
-        title: "Open-source and community sponsorship",
-        summary: "Make useful research outputs openly available and invite communities or sponsors to support their continued development.",
-        firstStep: "Choose an output people can use—such as data, software or methods—and explain how you will maintain and document it.",
-        watchout: "Open outputs can build reach, but community interest does not automatically cover research costs."
+      publicScholarship: {
+        title: "Public scholarship",
+        summary:
+          "Develop research with public audiences through accessible writing, events, media, dialogue or creative formats.",
+        firstStep:
+          "Choose one group you want to reach and create a way for them to engage with the research and respond to it.",
+        contrast:
+          "Public engagement can broaden discussion, but accessible communication takes effort and should not oversimplify the evidence."
       }
     };
 
     const questions = [
       {
-        text: "What is the main reason you’re looking for alternative funding?",
+        text: "Who usually has the most influence over the research question?",
         options: [
-          ["crowdfunding", "I want the public to help make this research possible."],
-          ["foundations", "My work supports a particular cause or community."],
-          ["grants", "I need support to investigate an important research question."],
-          ["industry", "My work could help solve a practical problem for an organisation."]
+          {
+            approach: "communityLed",
+            text: "I or my academic team usually set it. I could let a community help choose what gets studied."
+          },
+          {
+            approach: "participatory",
+            text: "I define the question before involving participants. I could develop it together with research partners."
+          },
+          {
+            approach: "interdisciplinary",
+            text: "The question usually comes from my own field. I could bring in another discipline to reshape it."
+          },
+          {
+            approach: "speculative",
+            text: "I focus on established questions. I could explore a more unconventional one."
+          }
         ]
       },
       {
-        text: "What would be the most useful outcome to fund?",
+        text: "Who usually contributes to collecting or interpreting your research?",
         options: [
-          ["prizes", "A prototype, demonstration or answer to a defined challenge."],
-          ["membership", "Ongoing research that supporters can follow over time."],
-          ["consulting", "Expert work that answers a client’s specific question."],
-          ["consortium", "A joint project involving several organisations."],
-          ["community", "An open resource, such as data, software or research methods."]
+          {
+            approach: "citizenScience",
+            text: "A small research team does most of it. I could involve volunteers in a clearly defined task."
+          },
+          {
+            approach: "participatory",
+            text: "Participants provide information, but rarely help interpret it. I could involve them as research partners."
+          },
+          {
+            approach: "interdisciplinary",
+            text: "People from my own discipline do most of the work. I could collaborate across fields."
+          },
+          {
+            approach: "independent",
+            text: "My work depends on institutional colleagues. I could build a wider, independent research network."
+          }
         ]
       },
       {
-        text: "How would you prefer to find and approach a funder?",
+        text: "How do you usually share your methods, materials or findings?",
         options: [
-          ["grants", "Apply through a formal process with clear review criteria."],
-          ["foundations", "Approach funders whose mission aligns with my work."],
-          ["industry", "Talk directly with organisations that need this research."],
-          ["impact", "Speak with mission-driven backers about measurable impact."],
-          ["crowdfunding", "Invite many people to support a public campaign."]
+          {
+            approach: "openScience",
+            text: "They are mainly shared through formal publications. I could make more of the research process openly available."
+          },
+          {
+            approach: "publicScholarship",
+            text: "I mostly write for academic readers. I could share the work in a public-facing format."
+          },
+          {
+            approach: "citizenScience",
+            text: "Research materials stay within the team. I could create resources that volunteers can use."
+          },
+          {
+            approach: "communityLed",
+            text: "I decide how findings are shared. I could ask the community what formats and audiences matter to them."
+          }
         ]
       },
       {
-        text: "Who is most likely to understand the value of your work?",
+        text: "What usually happens after you identify a problem?",
         options: [
-          ["membership", "People who already follow or care about the topic."],
-          ["consortium", "Universities, charities, public bodies or research groups."],
-          ["consulting", "Organisations that need my specialist expertise."],
-          ["community", "Researchers or practitioners who could use open outputs."],
-          ["prizes", "A challenge organiser looking for a particular solution."]
+          {
+            approach: "actionResearch",
+            text: "I study it and publish the findings. I could work with people to test and improve a practical response."
+          },
+          {
+            approach: "speculative",
+            text: "I choose a well-established problem. I could investigate a less predictable or overlooked possibility."
+          },
+          {
+            approach: "communityLed",
+            text: "I decide which problems deserve attention. I could let a community set the priority."
+          },
+          {
+            approach: "independent",
+            text: "I look for an established institution to lead the work. I could explore a project outside that structure."
+          }
         ]
       },
       {
-        text: "What funding timeline best fits your project?",
+        text: "How do you usually work with people affected by the topic?",
         options: [
-          ["crowdfunding", "I can run a focused campaign and need to build momentum."],
-          ["grants", "I can plan around application rounds and review periods."],
-          ["foundations", "I can spend time building a relationship with a suitable funder."],
-          ["industry", "I can shape the project around a partner’s needs and schedule."],
-          ["impact", "I can work toward staged milestones and track progress."]
+          {
+            approach: "participatory",
+            text: "I mainly recruit them as participants. I could involve them in designing the research."
+          },
+          {
+            approach: "communityLed",
+            text: "I consult them after the project is planned. I could let them help set its direction."
+          },
+          {
+            approach: "publicScholarship",
+            text: "I share results after the study is finished. I could invite public discussion during the work."
+          },
+          {
+            approach: "actionResearch",
+            text: "I observe the issue from a distance. I could collaborate on trying a practical change."
+          }
         ]
       },
       {
-        text: "What kind of evidence can you show a potential supporter?",
+        text: "How do you usually respond to an influential study in your field?",
         options: [
-          ["prizes", "A clear demonstration that addresses a specific challenge."],
-          ["community", "Useful, reusable research outputs that others can inspect."],
-          ["consortium", "A team with complementary skills and a shared plan."],
-          ["membership", "A continuing story and regular progress updates."],
-          ["consulting", "A track record of solving problems with my expertise."]
+          {
+            approach: "replication",
+            text: "I use its findings as a starting point. I could independently check whether the results hold up."
+          },
+          {
+            approach: "openScience",
+            text: "I read the published conclusions. I could examine or share the underlying methods and materials."
+          },
+          {
+            approach: "interdisciplinary",
+            text: "I interpret it through my own field. I could ask how another discipline would assess it."
+          },
+          {
+            approach: "speculative",
+            text: "I build on its main assumptions. I could test a less conventional explanation."
+          }
         ]
       },
       {
-        text: "Which funding arrangement sounds most workable?",
+        text: "Where does most of your research support come from?",
         options: [
-          ["foundations", "A grant that supports work aligned with a funder’s mission."],
-          ["grants", "A research grant with a defined budget and project period."],
-          ["industry", "A paid collaboration or contract with a partner."],
-          ["impact", "Funding linked to measurable social or environmental outcomes."],
-          ["crowdfunding", "Many smaller donations raised around one clear goal."]
+          {
+            approach: "independent",
+            text: "My work relies on a university or research institution. I could try a small project outside that structure."
+          },
+          {
+            approach: "communityLed",
+            text: "Institutions or funders mostly set the priorities. I could start with a community-defined question."
+          },
+          {
+            approach: "citizenScience",
+            text: "A professional team carries out the work. I could explore whether volunteers can contribute."
+          },
+          {
+            approach: "interdisciplinary",
+            text: "Support and expertise come from one field. I could build a project across disciplines."
+          }
         ]
       },
       {
-        text: "How do you feel about communicating your research publicly?",
+        text: "How predictable are the outcomes you aim for?",
         options: [
-          ["membership", "I can share regular updates with a group of supporters."],
-          ["crowdfunding", "I’m comfortable making a public case for support."],
-          ["foundations", "I prefer tailored conversations with a small number of funders."],
-          ["prizes", "I can present a concise pitch or demonstration."],
-          ["community", "I’m happy to document my work openly for others to use."]
+          {
+            approach: "speculative",
+            text: "I prefer projects with a clear expected result. I could try a small project with a genuinely uncertain outcome."
+          },
+          {
+            approach: "actionResearch",
+            text: "I mainly aim to explain what is happening. I could combine explanation with testing a response."
+          },
+          {
+            approach: "replication",
+            text: "I focus on new findings. I could take time to check whether an existing result is reliable."
+          },
+          {
+            approach: "participatory",
+            text: "I set the plan and expected outcomes early. I could let research partners shape them as the work develops."
+          }
         ]
       },
       {
-        text: "Which principle matters most when deciding how the research is funded?",
+        text: "Who usually decides what happens to the findings?",
         options: [
-          ["community", "The outputs should be open and useful to others."],
-          ["consortium", "Partners should share responsibility and decision-making."],
-          ["grants", "The research should stay independent and publishable."],
-          ["industry", "The work should meet a partner’s needs under agreed terms."],
-          ["impact", "The work should create measurable real-world change."]
+          {
+            approach: "communityLed",
+            text: "My research team decides. I could share decisions with the community connected to the topic."
+          },
+          {
+            approach: "openScience",
+            text: "Findings are mainly available to subscribers or colleagues. I could make appropriate outputs easier to access."
+          },
+          {
+            approach: "publicScholarship",
+            text: "I leave communication to academic publications. I could create a format for wider public discussion."
+          },
+          {
+            approach: "participatory",
+            text: "I interpret the findings myself. I could ask research partners to help make sense of them."
+          }
         ]
       },
       {
-        text: "What do you already have—or feel able to build—to support fundraising?",
+        text: "Which change would most challenge your usual research routine?",
         options: [
-          ["consulting", "Expertise that organisations might pay to access."],
-          ["foundations", "A clear connection to a foundation’s mission or community."],
-          ["prizes", "A result or prototype that could be entered into a challenge."],
-          ["membership", "A group of people who may want to support the work regularly."],
-          ["consortium", "Relationships with organisations that could work together."]
+          {
+            approach: "citizenScience",
+            text: "Letting non-specialists help gather or classify research data."
+          },
+          {
+            approach: "replication",
+            text: "Spending time checking someone else’s important findings."
+          },
+          {
+            approach: "actionResearch",
+            text: "Working with people to change a real-world practice while studying it."
+          },
+          {
+            approach: "independent",
+            text: "Starting a focused project without relying on a conventional institution."
+        }
         ]
       }
     ];
@@ -309,27 +452,37 @@
       const question = questions[currentQuestion];
       const selected = answers[currentQuestion];
 
-      progressBar.style.width = `${((currentQuestion + 1) / questions.length) * 100}%`;
-      progressLabel.textContent = `Question ${currentQuestion + 1} of ${questions.length}`;
+      progressBar.style.width =
+        `${((currentQuestion + 1) / questions.length) * 100}%`;
+      progressLabel.textContent =
+        `Question ${currentQuestion + 1} of ${questions.length}`;
 
       quiz.innerHTML = `
-        <h2 id="question-title">${question.text}</h2>
+        <h2>${question.text}</h2>
         <div class="answers">
-          ${question.options.map(([route, label]) => `
-            <button class="answer" type="button"
-              data-route="${route}"
-              aria-pressed="${selected === route}">
-              ${label}
+          ${question.options.map((option, index) => `
+            <button
+              class="answer"
+              type="button"
+              data-index="${index}"
+              aria-pressed="${selected === index}">
+              ${option.text}
             </button>
           `).join("")}
         </div>
         <div class="controls">
-          <button class="control-button secondary" id="back"
-            type="button" ${currentQuestion === 0 ? "disabled" : ""}>
+          <button
+            class="control-button secondary"
+            id="back"
+            type="button"
+            ${currentQuestion === 0 ? "disabled" : ""}>
             Back
           </button>
-          <button class="control-button" id="next" type="button"
-            ${selected ? "" : "disabled"}>
+          <button
+            class="control-button"
+            id="next"
+            type="button"
+            ${selected === null ? "disabled" : ""}>
             ${currentQuestion === questions.length - 1 ? "See my result" : "Next"}
           </button>
         </div>
@@ -338,31 +491,51 @@
 
     function showResult() {
       const scores = {};
-      for (const route of Object.keys(routes)) scores[route] = 0;
-      answers.forEach(route => scores[route]++);
+
+      for (const approach of Object.keys(approaches)) {
+        scores[approach] = 0;
+      }
+
+      answers.forEach((answerIndex, questionIndex) => {
+        const chosenOption = questions[questionIndex].options[answerIndex];
+        scores[chosenOption.approach]++;
+      });
 
       const highestScore = Math.max(...Object.values(scores));
-      const tiedRoutes = Object.keys(scores).filter(
-        route => scores[route] === highestScore
+      const tiedApproaches = Object.keys(scores).filter(
+        approach => scores[approach] === highestScore
       );
 
-      // If routes tie, choose the tied route from the user's latest matching answer.
-      const winner = [...answers].reverse().find(route => tiedRoutes.includes(route));
-      const result = routes[winner];
+      // Break a tie using the most recent answer that matches a top result.
+      const winner = [...answers]
+        .map((answerIndex, questionIndex) =>
+          questions[questionIndex].options[answerIndex].approach
+        )
+        .reverse()
+        .find(approach => tiedApproaches.includes(approach));
+
+      const result = approaches[winner];
 
       progressBar.style.width = "100%";
       progressLabel.textContent = "Your result";
+
       quiz.innerHTML = `
         <div class="result-card" aria-live="polite">
-          <h2>Your strongest match: ${result.title}</h2>
+          <h2>A contrasting approach to explore: ${result.title}</h2>
           <p>${result.summary}</p>
-          <p><strong>A good first step:</strong> ${result.firstStep}</p>
-          <p><strong>Keep in mind:</strong> ${result.watchout}</p>
-          <p>This route matched ${highestScore} of your 10 answers most strongly.
-            Treat it as a starting point, not a guarantee of funding.</p>
+          <p><strong>A first step:</strong> ${result.firstStep}</p>
+          <p><strong>What to consider:</strong> ${result.contrast}</p>
+          <p>
+            This approach was suggested by ${highestScore} of your answers.
+            Treat it as an idea to explore—not a scientific assessment or a
+            prescription.
+          </p>
         </div>
         <div class="controls">
-          <button class="control-button secondary" id="restart" type="button">
+          <button
+            class="control-button secondary"
+            id="restart"
+            type="button">
             Start again
           </button>
         </div>
@@ -371,8 +544,9 @@
 
     quiz.addEventListener("click", event => {
       const answerButton = event.target.closest(".answer");
+
       if (answerButton) {
-        answers[currentQuestion] = answerButton.dataset.route;
+        answers[currentQuestion] = Number(answerButton.dataset.index);
         renderQuestion();
         return;
       }
@@ -382,7 +556,7 @@
         renderQuestion();
       }
 
-      if (event.target.id === "next" && answers[currentQuestion]) {
+      if (event.target.id === "next" && answers[currentQuestion] !== null) {
         if (currentQuestion < questions.length - 1) {
           currentQuestion++;
           renderQuestion();
