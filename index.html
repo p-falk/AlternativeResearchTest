@@ -1,1 +1,404 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Alternative Research Funding Finder</title>
+  <style>
+    :root {
+      font-family: system-ui, sans-serif;
+      color: #18211f;
+      background: #f3f6f4;
+    }
 
+    * { box-sizing: border-box; }
+
+    body {
+      margin: 0;
+      padding: 32px 16px;
+    }
+
+    main {
+      max-width: 720px;
+      margin: 0 auto;
+      padding: 32px;
+      background: white;
+      border-radius: 18px;
+      box-shadow: 0 8px 32px #17251e12;
+    }
+
+    h1 { margin-top: 0; }
+    .intro { color: #52615b; line-height: 1.6; }
+
+    .progress-track {
+      height: 8px;
+      margin: 24px 0 8px;
+      overflow: hidden;
+      background: #e6ece8;
+      border-radius: 99px;
+    }
+
+    .progress-bar {
+      height: 100%;
+      background: #18794e;
+      transition: width 180ms ease;
+    }
+
+    #progress-label {
+      color: #52615b;
+      font-size: 0.9rem;
+    }
+
+    .answers {
+      display: grid;
+      gap: 12px;
+      margin: 24px 0;
+    }
+
+    .answer {
+      width: 100%;
+      padding: 16px;
+      border: 2px solid #dce5df;
+      border-radius: 12px;
+      background: white;
+      color: inherit;
+      font: inherit;
+      text-align: left;
+      cursor: pointer;
+    }
+
+    .answer:hover, .answer[aria-pressed="true"] {
+      border-color: #18794e;
+      background: #f1f8f4;
+    }
+
+    .controls {
+      display: flex;
+      justify-content: space-between;
+      gap: 12px;
+      margin-top: 24px;
+    }
+
+    .control-button {
+      padding: 12px 18px;
+      border: 0;
+      border-radius: 10px;
+      background: #18794e;
+      color: white;
+      font: inherit;
+      font-weight: 650;
+      cursor: pointer;
+    }
+
+    .control-button.secondary {
+      border: 1px solid #cbd7cf;
+      background: white;
+      color: #18211f;
+    }
+
+    .control-button:disabled {
+      opacity: 0.45;
+      cursor: not-allowed;
+    }
+
+    .result-card {
+      margin-top: 20px;
+      padding: 20px;
+      border-left: 5px solid #18794e;
+      border-radius: 10px;
+      background: #f1f8f4;
+      line-height: 1.6;
+    }
+
+    .result-card h2 { margin-top: 0; }
+
+    @media (max-width: 520px) {
+      main { padding: 22px; }
+    }
+  </style>
+</head>
+<body>
+  <main id="app">
+    <h1>Alternative Research Funding Finder</h1>
+    <p class="intro">
+      Answer ten questions to find a funding approach that may fit your
+      research, goals and working style. Choose the answer closest to your
+      situation.
+    </p>
+    <div class="progress-track" aria-hidden="true">
+      <div class="progress-bar" id="progress-bar"></div>
+    </div>
+    <p id="progress-label" aria-live="polite"></p>
+    <section id="quiz"></section>
+  </main>
+
+  <script>
+    const routes = {
+      crowdfunding: {
+        title: "Crowdfunding",
+        summary: "Raise many small contributions by telling a clear, compelling story about your research.",
+        firstStep: "Describe the research in plain language, set a specific fundraising goal, and plan how you will update supporters.",
+        watchout: "Campaigns take time to promote, and public interest does not guarantee funding."
+      },
+      foundations: {
+        title: "Philanthropic foundations",
+        summary: "Seek support from a foundation whose mission closely matches your research.",
+        firstStep: "Find foundations that fund your topic, location or intended beneficiaries, then check their eligibility and application process.",
+        watchout: "A strong mission match matters; confirm any limits on overhead, deliverables or publication."
+      },
+      grants: {
+        title: "Nontraditional and independent grants",
+        summary: "Look for grants from independent funders, research charities, or smaller specialist programmes.",
+        firstStep: "Build a short list of funders that support your field and prepare a concise proposal with a clear budget and research plan.",
+        watchout: "Deadlines, eligibility rules and review cycles can make this route slow."
+      },
+      industry: {
+        title: "Industry partnership",
+        summary: "Work with a company or industry partner that has a real need your research could address.",
+        firstStep: "Identify a partner with a shared research interest and agree on scope, funding, publication rights and intellectual property.",
+        watchout: "Agree on independence and publication terms before work begins."
+      },
+      impact: {
+        title: "Impact investment or venture philanthropy",
+        summary: "Explore mission-driven investment when your research could lead to a scalable product, service or measurable outcome.",
+        firstStep: "Explain the impact you aim to create, how it could be measured, and what a sustainable model might look like.",
+        watchout: "Investment often comes with expectations about growth, measurable results or a route to financial sustainability."
+      },
+      prizes: {
+        title: "Prizes and research challenges",
+        summary: "Compete for funding or recognition by solving a defined problem or demonstrating a result.",
+        firstStep: "Search for challenges that match your research stage, and check what proof, prototype or deliverable is required.",
+        watchout: "A prize may fund a specific milestone rather than provide ongoing support."
+      },
+      membership: {
+        title: "Membership and patronage",
+        summary: "Build a community of recurring supporters who value your work and want to follow its progress.",
+        firstStep: "Decide what regular updates or public benefits you can offer without promising results you cannot control.",
+        watchout: "This route depends on maintaining a relationship with supporters over time."
+      },
+      consulting: {
+        title: "Consulting or contract research",
+        summary: "Earn income by applying your expertise to a client’s question or research need.",
+        firstStep: "Define a service you can provide, who might pay for it, and how you will protect time for your own research.",
+        watchout: "Client work can shift your time and priorities away from independent research."
+      },
+      consortium: {
+        title: "Consortium or pooled funding",
+        summary: "Join universities, public-interest groups or other organisations to pursue a shared project and combine resources.",
+        firstStep: "Find potential partners with complementary expertise and agree on a shared goal, roles and decision-making.",
+        watchout: "Partnerships take coordination, and decisions may be shared across several organisations."
+      },
+      community: {
+        title: "Open-source and community sponsorship",
+        summary: "Make useful research outputs openly available and invite communities or sponsors to support their continued development.",
+        firstStep: "Choose an output people can use—such as data, software or methods—and explain how you will maintain and document it.",
+        watchout: "Open outputs can build reach, but community interest does not automatically cover research costs."
+      }
+    };
+
+    const questions = [
+      {
+        text: "What is the main reason you’re looking for alternative funding?",
+        options: [
+          ["crowdfunding", "I want the public to help make this research possible."],
+          ["foundations", "My work supports a particular cause or community."],
+          ["grants", "I need support to investigate an important research question."],
+          ["industry", "My work could help solve a practical problem for an organisation."]
+        ]
+      },
+      {
+        text: "What would be the most useful outcome to fund?",
+        options: [
+          ["prizes", "A prototype, demonstration or answer to a defined challenge."],
+          ["membership", "Ongoing research that supporters can follow over time."],
+          ["consulting", "Expert work that answers a client’s specific question."],
+          ["consortium", "A joint project involving several organisations."],
+          ["community", "An open resource, such as data, software or research methods."]
+        ]
+      },
+      {
+        text: "How would you prefer to find and approach a funder?",
+        options: [
+          ["grants", "Apply through a formal process with clear review criteria."],
+          ["foundations", "Approach funders whose mission aligns with my work."],
+          ["industry", "Talk directly with organisations that need this research."],
+          ["impact", "Speak with mission-driven backers about measurable impact."],
+          ["crowdfunding", "Invite many people to support a public campaign."]
+        ]
+      },
+      {
+        text: "Who is most likely to understand the value of your work?",
+        options: [
+          ["membership", "People who already follow or care about the topic."],
+          ["consortium", "Universities, charities, public bodies or research groups."],
+          ["consulting", "Organisations that need my specialist expertise."],
+          ["community", "Researchers or practitioners who could use open outputs."],
+          ["prizes", "A challenge organiser looking for a particular solution."]
+        ]
+      },
+      {
+        text: "What funding timeline best fits your project?",
+        options: [
+          ["crowdfunding", "I can run a focused campaign and need to build momentum."],
+          ["grants", "I can plan around application rounds and review periods."],
+          ["foundations", "I can spend time building a relationship with a suitable funder."],
+          ["industry", "I can shape the project around a partner’s needs and schedule."],
+          ["impact", "I can work toward staged milestones and track progress."]
+        ]
+      },
+      {
+        text: "What kind of evidence can you show a potential supporter?",
+        options: [
+          ["prizes", "A clear demonstration that addresses a specific challenge."],
+          ["community", "Useful, reusable research outputs that others can inspect."],
+          ["consortium", "A team with complementary skills and a shared plan."],
+          ["membership", "A continuing story and regular progress updates."],
+          ["consulting", "A track record of solving problems with my expertise."]
+        ]
+      },
+      {
+        text: "Which funding arrangement sounds most workable?",
+        options: [
+          ["foundations", "A grant that supports work aligned with a funder’s mission."],
+          ["grants", "A research grant with a defined budget and project period."],
+          ["industry", "A paid collaboration or contract with a partner."],
+          ["impact", "Funding linked to measurable social or environmental outcomes."],
+          ["crowdfunding", "Many smaller donations raised around one clear goal."]
+        ]
+      },
+      {
+        text: "How do you feel about communicating your research publicly?",
+        options: [
+          ["membership", "I can share regular updates with a group of supporters."],
+          ["crowdfunding", "I’m comfortable making a public case for support."],
+          ["foundations", "I prefer tailored conversations with a small number of funders."],
+          ["prizes", "I can present a concise pitch or demonstration."],
+          ["community", "I’m happy to document my work openly for others to use."]
+        ]
+      },
+      {
+        text: "Which principle matters most when deciding how the research is funded?",
+        options: [
+          ["community", "The outputs should be open and useful to others."],
+          ["consortium", "Partners should share responsibility and decision-making."],
+          ["grants", "The research should stay independent and publishable."],
+          ["industry", "The work should meet a partner’s needs under agreed terms."],
+          ["impact", "The work should create measurable real-world change."]
+        ]
+      },
+      {
+        text: "What do you already have—or feel able to build—to support fundraising?",
+        options: [
+          ["consulting", "Expertise that organisations might pay to access."],
+          ["foundations", "A clear connection to a foundation’s mission or community."],
+          ["prizes", "A result or prototype that could be entered into a challenge."],
+          ["membership", "A group of people who may want to support the work regularly."],
+          ["consortium", "Relationships with organisations that could work together."]
+        ]
+      }
+    ];
+
+    const answers = Array(questions.length).fill(null);
+    let currentQuestion = 0;
+
+    const quiz = document.getElementById("quiz");
+    const progressBar = document.getElementById("progress-bar");
+    const progressLabel = document.getElementById("progress-label");
+
+    function renderQuestion() {
+      const question = questions[currentQuestion];
+      const selected = answers[currentQuestion];
+
+      progressBar.style.width = `${((currentQuestion + 1) / questions.length) * 100}%`;
+      progressLabel.textContent = `Question ${currentQuestion + 1} of ${questions.length}`;
+
+      quiz.innerHTML = `
+        <h2 id="question-title">${question.text}</h2>
+        <div class="answers">
+          ${question.options.map(([route, label]) => `
+            <button class="answer" type="button"
+              data-route="${route}"
+              aria-pressed="${selected === route}">
+              ${label}
+            </button>
+          `).join("")}
+        </div>
+        <div class="controls">
+          <button class="control-button secondary" id="back"
+            type="button" ${currentQuestion === 0 ? "disabled" : ""}>
+            Back
+          </button>
+          <button class="control-button" id="next" type="button"
+            ${selected ? "" : "disabled"}>
+            ${currentQuestion === questions.length - 1 ? "See my result" : "Next"}
+          </button>
+        </div>
+      `;
+    }
+
+    function showResult() {
+      const scores = {};
+      for (const route of Object.keys(routes)) scores[route] = 0;
+      answers.forEach(route => scores[route]++);
+
+      const highestScore = Math.max(...Object.values(scores));
+      const tiedRoutes = Object.keys(scores).filter(
+        route => scores[route] === highestScore
+      );
+
+      // If routes tie, choose the tied route from the user's latest matching answer.
+      const winner = [...answers].reverse().find(route => tiedRoutes.includes(route));
+      const result = routes[winner];
+
+      progressBar.style.width = "100%";
+      progressLabel.textContent = "Your result";
+      quiz.innerHTML = `
+        <div class="result-card" aria-live="polite">
+          <h2>Your strongest match: ${result.title}</h2>
+          <p>${result.summary}</p>
+          <p><strong>A good first step:</strong> ${result.firstStep}</p>
+          <p><strong>Keep in mind:</strong> ${result.watchout}</p>
+          <p>This route matched ${highestScore} of your 10 answers most strongly.
+            Treat it as a starting point, not a guarantee of funding.</p>
+        </div>
+        <div class="controls">
+          <button class="control-button secondary" id="restart" type="button">
+            Start again
+          </button>
+        </div>
+      `;
+    }
+
+    quiz.addEventListener("click", event => {
+      const answerButton = event.target.closest(".answer");
+      if (answerButton) {
+        answers[currentQuestion] = answerButton.dataset.route;
+        renderQuestion();
+        return;
+      }
+
+      if (event.target.id === "back" && currentQuestion > 0) {
+        currentQuestion--;
+        renderQuestion();
+      }
+
+      if (event.target.id === "next" && answers[currentQuestion]) {
+        if (currentQuestion < questions.length - 1) {
+          currentQuestion++;
+          renderQuestion();
+        } else {
+          showResult();
+        }
+      }
+
+      if (event.target.id === "restart") {
+        answers.fill(null);
+        currentQuestion = 0;
+        renderQuestion();
+      }
+    });
+
+    renderQuestion();
+  </script>
+</body>
+</html>
