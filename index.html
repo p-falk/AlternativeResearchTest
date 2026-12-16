@@ -1,78 +1,68 @@
-<!DOCTYPE html>
+Replace the entire contents of `index.html` with this:
+
+```html
+<!doctype html>
 <html lang="en">
 <head>
-  <meta charset="UTF-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>What Is Your Alternartive Research?</title>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Alternative Reserach Compass</title>
   <style>
     :root {
-      --ink: #1f2933;
-      --muted: #5b6670;
-      --paper: #fffdf8;
-      --accent: #7b4db3;
-      --accent-dark: #5c338d;
-      --border: #e5dfd4;
-      --soft: #f5f0e8;
+      color-scheme: light;
+      --ink: #202124;
+      --muted: #62666d;
+      --accent: #5c3dbb;
+      --accent-dark: #422b8c;
+      --paper: #ffffff;
+      --background: #f4f1fa;
+      --border: #ddd8e8;
     }
 
-    * {
-      box-sizing: border-box;
-    }
+    * { box-sizing: border-box; }
 
     body {
       margin: 0;
       padding: 32px 16px;
-      background: #f1ede6;
+      background: var(--background);
       color: var(--ink);
       font-family: system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+      line-height: 1.5;
     }
 
-    main {
+    .quiz {
       width: min(100%, 720px);
       margin: 0 auto;
-    }
-
-    .card {
-      padding: clamp(24px, 5vw, 44px);
+      padding: 32px;
       background: var(--paper);
-      border: 1px solid var(--border);
-      border-radius: 20px;
-      box-shadow: 0 12px 36px rgb(31 41 51 / 8%);
+      border-radius: 18px;
+      box-shadow: 0 10px 35px rgb(33 20 62 / 10%);
     }
 
     h1 {
-      margin: 0 0 12px;
-      font-size: clamp(2rem, 6vw, 3rem);
-      line-height: 1.08;
+      margin: 0 0 8px;
+      font-size: clamp(1.8rem, 5vw, 2.5rem);
+      line-height: 1.15;
     }
 
-    h2 {
-      margin: 0 0 20px;
-      font-size: clamp(1.35rem, 4vw, 1.8rem);
-      line-height: 1.25;
-    }
-
-    p {
-      line-height: 1.6;
-    }
-
-    .intro,
-    .small-note {
+    .intro {
+      margin: 0 0 24px;
       color: var(--muted);
     }
 
     .progress-label {
       display: flex;
       justify-content: space-between;
-      margin: 28px 0 8px;
+      margin-bottom: 8px;
       color: var(--muted);
       font-size: 0.9rem;
     }
 
     .progress-track {
-      height: 8px;
+      height: 10px;
       overflow: hidden;
-      background: #e9e3da;
+      margin-bottom: 28px;
+      background: #e9e5f0;
       border-radius: 999px;
     }
 
@@ -84,184 +74,380 @@
       transition: width 180ms ease;
     }
 
+    .question {
+      margin: 0 0 18px;
+      font-size: 1.3rem;
+      line-height: 1.3;
+    }
+
     .answers {
       display: grid;
       gap: 12px;
-      margin: 24px 0 28px;
     }
 
     .answer {
       display: flex;
-      gap: 12px;
       align-items: flex-start;
-      padding: 16px;
-      background: white;
-      border: 1px solid var(--border);
+      gap: 12px;
+      padding: 15px;
+      border: 2px solid var(--border);
       border-radius: 12px;
       cursor: pointer;
-      line-height: 1.45;
-      transition: border-color 150ms ease, background 150ms ease;
+      transition: border-color 120ms ease, background 120ms ease;
     }
 
     .answer:hover {
       border-color: var(--accent);
-      background: #fbf8ff;
+      background: #faf8ff;
+    }
+
+    .answer:has(input:checked) {
+      border-color: var(--accent);
+      background: #f3efff;
     }
 
     .answer input {
-      margin: 3px 0 0;
+      flex: 0 0 auto;
+      margin: 4px 0 0;
       accent-color: var(--accent);
     }
 
-    .nav {
+    .navigation {
       display: flex;
       justify-content: space-between;
       gap: 12px;
+      margin-top: 26px;
     }
 
     button {
-      padding: 12px 20px;
+      min-height: 46px;
+      padding: 10px 18px;
       border: 0;
       border-radius: 10px;
-      background: var(--accent);
-      color: white;
       font: inherit;
-      font-weight: 700;
+      font-weight: 650;
       cursor: pointer;
     }
 
-    button:hover {
+    button:disabled {
+      cursor: not-allowed;
+      opacity: 0.45;
+    }
+
+    .primary {
+      margin-left: auto;
+      background: var(--accent);
+      color: white;
+    }
+
+    .primary:hover:not(:disabled) {
       background: var(--accent-dark);
     }
 
-    button:disabled {
-      background: #c9c2d0;
-      cursor: not-allowed;
-    }
-
-    button.secondary {
-      background: var(--soft);
+    .secondary {
+      background: #ece9f2;
       color: var(--ink);
     }
 
-    button.secondary:hover {
-      background: #eae2d7;
+    .result h2 {
+      margin: 0 0 10px;
+      font-size: 1.7rem;
     }
 
-    #resultSection {
-      display: none;
+    .result p {
+      color: var(--muted);
     }
 
-    .result-box {
-      margin: 24px 0;
-      padding: 22px;
-      background: #f7f2fc;
-      border-left: 5px solid var(--accent);
-      border-radius: 12px;
+    .result .result-description {
+      color: var(--ink);
+      font-size: 1.08rem;
     }
 
-    .result-box h2 {
-      margin-bottom: 10px;
+    .restart {
+      margin-top: 12px;
     }
 
-    @media (max-width: 480px) {
-      body {
-        padding: 16px 10px;
-      }
+    .error {
+      min-height: 1.5em;
+      margin: 12px 0 0;
+      color: #a12424;
+      font-size: 0.95rem;
+    }
 
-      .nav button {
-        padding: 11px 14px;
-      }
+    @media (max-width: 520px) {
+      body { padding: 16px 10px; }
+      .quiz { padding: 22px 18px; }
+      .navigation { flex-wrap: wrap; }
     }
   </style>
 </head>
 <body>
-  <main>
-    <section class="card" id="quiz">
-      <h1>What kind of researcher have you been lately?</h1>
-      <p class="intro">
-        Ten questions, eight possible researcher moods. Choose the answer that
-        feels most like you these days. This is a playful quiz, not a formal
-        assessment.
-      </p>
+  <main class="quiz">
+    <h1>Alternative Reserach Compass</h1>
+    <p class="intro">Choose the answer that feels most like you. There are no wrong answers—just research vibes.</p>
 
-      <div class="progress-label">
-        <span id="questionCounter"></span>
-        <span id="progressPercent"></span>
-      </div>
-      <div
-        class="progress-track"
-        role="progressbar"
-        aria-label="Quiz progress"
-        aria-valuemin="0"
-        aria-valuemax="100"
-        aria-valuenow="0"
-      >
-        <div class="progress-bar" id="progressBar"></div>
-      </div>
+    <div class="progress-label">
+      <span id="question-count"></span>
+      <span id="progress-percent"></span>
+    </div>
+    <div
+      class="progress-track"
+      role="progressbar"
+      aria-label="Quiz progress"
+      aria-valuemin="0"
+      aria-valuemax="100"
+      aria-valuenow="0"
+    >
+      <div class="progress-bar" id="progress-bar"></div>
+    </div>
 
-      <div id="questionArea"></div>
-
-      <div class="nav">
-        <button class="secondary" id="backButton" type="button">Back</button>
-        <button id="nextButton" type="button">Next</button>
-      </div>
-      <p class="small-note">Your answers are only used to calculate your result.</p>
-    </section>
-
-    <section class="card" id="resultSection">
-      <p class="small-note">Your researcher mood:</p>
-      <div class="result-box">
-        <h2 id="resultTitle"></h2>
-        <p id="resultText"></p>
-      </div>
-      <p class="small-note">
-        This result is just for fun. Research has room for more than one style.
-      </p>
-      <button id="restartButton" type="button">Take the quiz again</button>
-    </section>
+    <section id="quiz-content" aria-live="polite"></section>
+    <p class="error" id="error" aria-live="polite"></p>
   </main>
 
   <script>
     const questions = [
       {
-        question: "A new research idea lands on your desk. Your first move is to…",
+        question: "A research project with “uncertain outcomes” sounds…",
         answers: [
-          ["Check what’s already known and map out a careful plan.", "careful"],
-          ["Ask who else should be involved before you begin.", "collaborative"],
-          ["Follow the most intriguing question, even if it changes along the way.", "curious"],
-          ["Start three ambitious projects and see which one catches fire.", "chaotic"]
+          { text: "Too risky! I prefer a clear plan and a likely result.", type: "institution" },
+          { text: "Interesting, if there’s a sensible way to test it.", type: "collaborative" },
+          { text: "Like how I always do research. Head-first!", type: "highRisk" },
+          { text: "Sigh. That’s the title of my autobiography.", type: "chaos" }
         ]
       },
       {
-        question: "Your ideal research day includes…",
+        question: "At the Djurönäset kick-off, if somebody asks you to bring “some Coke” to the sauna, you bring…",
         answers: [
-          ["A quiet stretch of focused work and a very satisfying checklist.", "careful"],
-          ["A lively conversation where everyone adds something unexpected.", "collaborative"],
-          ["A rabbit hole that turns into a surprisingly good question.", "curious"],
-          ["A last-minute breakthrough, a dramatic coffee, and mild confusion.", "chaotic"]
+          { text: "Coca-Cola.", type: "institution" },
+          { text: "Pepsi-Cola.", type: "curious" },
+          { text: "Cocaine.", type: "highRisk" },
+          { text: "The body of the late Texas Governor Richard Coke (1829–1897).", type: "chaos" }
         ]
       },
       {
-        question: "You find a question that seems difficult to answer. You…",
+        question: "When choosing a research question, you usually…",
         answers: [
-          ["Narrow it down and make sure the method can support the answer.", "careful"],
-          ["Bring in people with different expertise to tackle it together.", "collaborative"],
-          ["Follow it outside your usual field and see where it leads.", "curious"],
-          ["Pitch a bold, uncertain project and hope someone funds the adventure.", "chaotic"]
+          { text: "Start with what your field says is important.", type: "institution" },
+          { text: "Combine a few random MKV buzzwords: mediatization, datafication, temporality, public media…", type: "curious" },
+          { text: "Follow a very specific curiosity you’ve had since yesterday.", type: "independent" },
+          { text: "The research questions choose me!", type: "chaos" }
         ]
       },
       {
-        question: "The people affected by your research should…",
+        question: "When faced with an ethical dilemma in your research, you…",
         answers: [
-          ["Be protected by clear methods and careful ethical planning.", "careful"],
-          ["Help shape the questions and the work from the beginning.", "collaborative"],
-          ["Be part of an open conversation about what the findings might mean.", "curious"],
-          ["Hear about the project once it’s somehow already underway.", "chaotic"]
+          { text: "Follow your institution’s ethics guidelines and seek advice if unsure.", type: "institution" },
+          { text: "Discuss it with the people affected and adjust the research together.", type: "community" },
+          { text: "Say, “It’s easier to ask forgiveness than permission,” and go ahead anyway.", type: "chaos" },
+          { text: "Ask the data what it thinks—and respect its boundaries.", type: "openNotebook" }
         ]
       },
       {
-        question: "When someone criticizes your research, you…",
+        question: "What is your preferred reference manager?",
         answers: [
-          ["Check for flaws and revise what needs fixing.", "careful"],
-          ["Ask them to explain their point and think it through together.",
+          { text: "Zotero.", type: "institution" },
+          { text: "EndNote.", type: "collaborative" },
+          { text: "My co-authors.", type: "collaborative" },
+          { text: "Flashback Forum.", type: "chaos" }
+        ]
+      },
+      {
+        question: "If you didn’t work at Södertörn, where would you prefer to work?",
+        answers: [
+          { text: "A world-leading international university—preferably Harvard, Yale, or Oxford.", type: "institution" },
+          { text: "A community-led research environment where the people affected shape the research.", type: "community" },
+          { text: "Anywhere but academia.", type: "independent" },
+          { text: "I don’t really work at Södertörn. I just show up sometimes and collect my salary at the end of the month.", type: "chaos" }
+        ]
+      },
+      {
+        question: "At MKV’s Research Day, if someone challenges your research method, you…",
+        answers: [
+          { text: "Explain why it’s standard practice. You are not wrong.", type: "institution" },
+          { text: "Consider whether their criticism could improve the study.", type: "collaborative" },
+          { text: "Hide under the table.", type: "chaos" },
+          { text: "As a distraction, start laughing your most sinister clown laugh.", type: "chaos" }
+        ]
+      },
+      {
+        question: "How do you feel about sharing unfinished research at MKV’s Research Day?",
+        answers: [
+          { text: "I’d rather wait until it’s ready for publication.", type: "institution" },
+          { text: "I’m happy to share a draft with trusted colleagues.", type: "collaborative" },
+          { text: "If I didn’t share unfinished work, I’d have nothing to share.", type: "openNotebook" },
+          { text: "For my colleagues’ health, HR has asked me not to share my research.", type: "chaos" }
+        ]
+      },
+      {
+        question: "If you were handling the 40 million kronor in Centre of Excellence funding heading MKV’s way from the Swedish Research Council, you could…",
+        answers: [
+          { text: "Follow the approved plan, investing in the research, people, and infrastructure it promises.", type: "institution" },
+          { text: "Set aside some funding for bold, unconventional research that still fits MKV’s mission.", type: "highRisk" },
+          { text: "Put it in a hidden Cayman Islands account… for “safekeeping.”", type: "chaos" },
+          { text: "Build “Excellence of Center”: an arena focused on how excellent the chocolate bar Center is.", type: "community" }
+        ]
+      },
+      {
+        question: "Thinking about the past month, how has research been going for you?",
+        answers: [
+          { text: "Productive and on track, as usual.", type: "institution" },
+          { text: "Challenging and full of setbacks, as usual.", type: "collaborative" },
+          { text: "I’ve been spending too much time stealing cars and robbing drug dealers in GTA VI.", type: "chaos" },
+          { text: "I’ve been spending too much time stealing cars and robbing drug dealers.", type: "chaos" }
+        ]
+      }
+    ];
+
+    const results = {
+      institution: {
+        title: "Careful Institution-Builder",
+        description: "You value a clear plan, sound methods, and research structures that can stand up to scrutiny. You keep the project on track—and know where the guidelines are."
+      },
+      collaborative: {
+        title: "Collaborative Trouble-Shooter",
+        description: "You think research gets better when people compare notes, challenge assumptions, and help solve problems together."
+      },
+      curious: {
+        title: "Curiosity-Led Maverick",
+        description: "Your ideas take unusual routes, often sparked by a question nobody else thought to ask. You’re happiest when there’s room to explore."
+      },
+      chaos: {
+        title: "Academic Chaos Agent",
+        description: "You bring unpredictable energy to research life. Plans may wobble, but the stories—and the ideas—are never boring."
+      },
+      community: {
+        title: "Community-Rooted Researcher",
+        description: "You care about who research is for and who gets to shape it. You want the people affected to have a real say in the work."
+      },
+      openNotebook: {
+        title: "Open-Notebook Researcher",
+        description: "You’re willing to show the work in progress, share what you’re learning, and treat research materials with care."
+      },
+      independent: {
+        title: "Independent Scholar",
+        description: "You follow your own questions and value the freedom to work beyond familiar academic routines."
+      },
+      highRisk: {
+        title: "High-Risk Explorer",
+        description: "You’re drawn to ambitious questions and bold experiments. Uncertainty doesn’t put you off—it’s part of the appeal."
+      }
+    };
+
+    const content = document.getElementById("quiz-content");
+    const countLabel = document.getElementById("question-count");
+    const percentLabel = document.getElementById("progress-percent");
+    const progressBar = document.getElementById("progress-bar");
+    const progressTrack = document.querySelector(".progress-track");
+    const errorMessage = document.getElementById("error");
+
+    let currentQuestion = 0;
+    let selectedAnswers = Array(questions.length).fill(null);
+
+    function updateProgress() {
+      const percent = Math.round((currentQuestion / questions.length) * 100);
+      countLabel.textContent = `Question ${currentQuestion + 1} of ${questions.length}`;
+      percentLabel.textContent = `${percent}%`;
+      progressBar.style.width = `${percent}%`;
+      progressTrack.setAttribute("aria-valuenow", percent);
+    }
+
+    function renderQuestion() {
+      errorMessage.textContent = "";
+      updateProgress();
+
+      const item = questions[currentQuestion];
+      const selected = selectedAnswers[currentQuestion];
+
+      content.innerHTML = `
+        <h2 class="question">${item.question}</h2>
+        <div class="answers">
+          ${item.answers.map((answer, index) => `
+            <label class="answer">
+              <input
+                type="radio"
+                name="answer"
+                value="${index}"
+                ${selected === index ? "checked" : ""}
+              >
+              <span>${answer.text}</span>
+            </label>
+          `).join("")}
+        </div>
+        <nav class="navigation" aria-label="Quiz navigation">
+          <button class="secondary" id="back-button" type="button" ${currentQuestion === 0 ? "disabled" : ""}>Back</button>
+          <button class="primary" id="next-button" type="button" ${selected === null ? "disabled" : ""}>
+            ${currentQuestion === questions.length - 1 ? "See my result" : "Next"}
+          </button>
+        </nav>
+      `;
+
+      content.querySelectorAll('input[name="answer"]').forEach(input => {
+        input.addEventListener("change", event => {
+          selectedAnswers[currentQuestion] = Number(event.target.value);
+          document.getElementById("next-button").disabled = false;
+          errorMessage.textContent = "";
+        });
+      });
+
+      document.getElementById("back-button").addEventListener("click", () => {
+        if (currentQuestion > 0) {
+          currentQuestion--;
+          renderQuestion();
+        }
+      });
+
+      document.getElementById("next-button").addEventListener("click", () => {
+        if (selectedAnswers[currentQuestion] === null) {
+          errorMessage.textContent = "Please choose an answer to continue.";
+          return;
+        }
+
+        if (currentQuestion < questions.length - 1) {
+          currentQuestion++;
+          renderQuestion();
+        } else {
+          showResult();
+        }
+      });
+    }
+
+    function showResult() {
+      const scores = {};
+
+      selectedAnswers.forEach((answerIndex, questionIndex) => {
+        const type = questions[questionIndex].answers[answerIndex].type;
+        scores[type] = (scores[type] || 0) + 1;
+      });
+
+      const highestScore = Math.max(...Object.values(scores));
+      const tiedTypes = Object.keys(scores).filter(type => scores[type] === highestScore);
+      const winner = tiedTypes[Math.floor(Math.random() * tiedTypes.length)];
+      const result = results[winner];
+
+      progressBar.style.width = "100%";
+      percentLabel.textContent = "100%";
+      countLabel.textContent = "Quiz complete";
+      progressTrack.setAttribute("aria-valuenow", 100);
+      errorMessage.textContent = "";
+
+      content.innerHTML = `
+        <div class="result">
+          <h2>${result.title}</h2>
+          <p class="result-description">${result.description}</p>
+          <button class="primary restart" id="restart-button" type="button">Start again</button>
+        </div>
+      `;
+
+      document.getElementById("restart-button").addEventListener("click", () => {
+        currentQuestion = 0;
+        selectedAnswers = Array(questions.length).fill(null);
+        renderQuestion();
+      });
+    }
+
+    renderQuestion();
+  </script>
+</body>
+</html>
+```
