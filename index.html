@@ -1,12 +1,9 @@
-Replace the entire contents of `index.html` with this:
-
-```html
 <!doctype html>
 <html lang="en">
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <title>Alternative Reserach Compass</title>
+  <title>Alternative Research Compass</title>
   <style>
     :root {
       color-scheme: light;
@@ -154,6 +151,11 @@ Replace the entire contents of `index.html` with this:
       font-size: 1.7rem;
     }
 
+    .result h3 {
+      margin: 24px 0 6px;
+      font-size: 1.15rem;
+    }
+
     .result p {
       color: var(--muted);
     }
@@ -161,6 +163,15 @@ Replace the entire contents of `index.html` with this:
     .result .result-description {
       color: var(--ink);
       font-size: 1.08rem;
+    }
+
+    .result ul {
+      padding-left: 22px;
+      color: var(--muted);
+    }
+
+    .result li + li {
+      margin-top: 6px;
     }
 
     .restart {
@@ -183,7 +194,7 @@ Replace the entire contents of `index.html` with this:
 </head>
 <body>
   <main class="quiz">
-    <h1>Alternative Reserach Compass</h1>
+    <h1>Alternative Research Compass</h1>
     <p class="intro">Choose the answer that feels most like you. There are no wrong answers—just research vibes.</p>
 
     <div class="progress-label">
@@ -302,35 +313,83 @@ Replace the entire contents of `index.html` with this:
     const results = {
       institution: {
         title: "Careful Institution-Builder",
-        description: "You value a clear plan, sound methods, and research structures that can stand up to scrutiny. You keep the project on track—and know where the guidelines are."
+        description: "You value a clear plan, sound methods, and research structures that can stand up to scrutiny. You keep the project on track—and know where the guidelines are.",
+        alternativeResearch: "Try an exploratory, participant-led project. Start with a broad question, let participants help shape the method, and leave room for unexpected findings.",
+        julbordTopics: [
+          "Which research rule would you redesign if you could?",
+          "What’s the most unexpected thing you’ve learned this year?",
+          "If the department had a completely different research day, what would it look like?"
+        ]
       },
       collaborative: {
         title: "Collaborative Trouble-Shooter",
-        description: "You think research gets better when people compare notes, challenge assumptions, and help solve problems together."
+        description: "You think research gets better when people compare notes, challenge assumptions, and help solve problems together.",
+        alternativeResearch: "Try a small solo study. Make the key decisions yourself, then reflect on how working independently affects your process and conclusions.",
+        julbordTopics: [
+          "What’s a research task you prefer doing alone?",
+          "Which unlikely pair of fields should collaborate?",
+          "What’s the best piece of advice a colleague gave you this year?"
+        ]
       },
       curious: {
         title: "Curiosity-Led Maverick",
-        description: "Your ideas take unusual routes, often sparked by a question nobody else thought to ask. You’re happiest when there’s room to explore."
+        description: "Your ideas take unusual routes, often sparked by a question nobody else thought to ask. You’re happiest when there’s room to explore.",
+        alternativeResearch: "Pick a familiar, well-studied question and carefully replicate an existing study—same question, established method, no detours.",
+        julbordTopics: [
+          "What everyday thing would you study if time and funding were no object?",
+          "Which research buzzword should be retired—or brought back?",
+          "What strange question turned out to be genuinely interesting?"
+        ]
       },
       chaos: {
         title: "Academic Chaos Agent",
-        description: "You bring unpredictable energy to research life. Plans may wobble, but the stories—and the ideas—are never boring."
+        description: "You bring unpredictable energy to research life. Plans may wobble, but the stories—and the ideas—are never boring.",
+        alternativeResearch: "Try a tightly scoped project: one clear question, one method, a short timeline, and a written plan before you begin.",
+        julbordTopics: [
+          "What’s a funny, harmless mishap from your research year?",
+          "If your year in research had a title, what would it be?",
+          "What’s one plan you’re looking forward to next year?"
+        ]
       },
       community: {
         title: "Community-Rooted Researcher",
-        description: "You care about who research is for and who gets to shape it. You want the people affected to have a real say in the work."
+        description: "You care about who research is for and who gets to shape it. You want the people affected to have a real say in the work.",
+        alternativeResearch: "Try a theory-led project using existing texts, archives, or datasets. Reflect on what this approach reveals—and what it leaves out.",
+        julbordTopics: [
+          "What makes research useful beyond the university?",
+          "What local issue deserves more thoughtful attention?",
+          "How can researchers share findings in ways people want to read?"
+        ]
       },
       openNotebook: {
         title: "Open-Notebook Researcher",
-        description: "You’re willing to show the work in progress, share what you’re learning, and treat research materials with care."
+        description: "You’re willing to show the work in progress, share what you’re learning, and treat research materials with care.",
+        alternativeResearch: "Try a project with a narrow audience and a private working process, while considering what should remain confidential and why.",
+        julbordTopics: [
+          "What’s something you changed your mind about this year?",
+          "When is it useful to share work in progress—and when is it better to wait?",
+          "What did you learn from a project that didn’t go to plan?"
+        ]
       },
       independent: {
         title: "Independent Scholar",
-        description: "You follow your own questions and value the freedom to work beyond familiar academic routines."
+        description: "You follow your own questions and value the freedom to work beyond familiar academic routines.",
+        alternativeResearch: "Join a structured, co-designed project with shared goals, regular check-ins, and decisions made together with a research team.",
+        julbordTopics: [
+          "What makes a good research team for you?",
+          "What would you want a new colleague to know about your field?",
+          "What’s one academic tradition you’d happily keep?"
+        ]
       },
       highRisk: {
         title: "High-Risk Explorer",
-        description: "You’re drawn to ambitious questions and bold experiments. Uncertainty doesn’t put you off—it’s part of the appeal."
+        description: "You’re drawn to ambitious questions and bold experiments. Uncertainty doesn’t put you off—it’s part of the appeal.",
+        alternativeResearch: "Run a modest pilot or replication first: test one assumption with a low-risk method, then let the evidence guide the next step.",
+        julbordTopics: [
+          "What bold idea would you pursue with a small, flexible grant?",
+          "What’s a risk that paid off in your work?",
+          "Which research question would you love to see someone tackle?"
+        ]
       }
     };
 
@@ -435,6 +494,15 @@ Replace the entire contents of `index.html` with this:
         <div class="result">
           <h2>${result.title}</h2>
           <p class="result-description">${result.description}</p>
+
+          <h3>Your alternative-research challenge</h3>
+          <p>${result.alternativeResearch}</p>
+
+          <h3>Conversation starters for today’s Julbord</h3>
+          <ul>
+            ${result.julbordTopics.map(topic => `<li>${topic}</li>`).join("")}
+          </ul>
+
           <button class="primary restart" id="restart-button" type="button">Start again</button>
         </div>
       `;
@@ -450,4 +518,3 @@ Replace the entire contents of `index.html` with this:
   </script>
 </body>
 </html>
-```
