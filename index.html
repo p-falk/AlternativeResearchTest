@@ -1,3 +1,4 @@
+```html
 <!DOCTYPE html>
 <html lang="en">
 <head>
@@ -21,13 +22,13 @@
       box-sizing: border-box;
     }
 
- body {
-  margin: 0;
-  padding: 32px 16px;
-  background: var(--canvas);
-  color: var(--ink);
-  font-family: system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
-}
+    body {
+      margin: 0;
+      padding: 32px 16px;
+      background: var(--canvas);
+      color: var(--ink);
+      font-family: system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+    }
 
     button {
       font: inherit;
@@ -289,16 +290,14 @@
   <main class="app">
     <p class="eyebrow">MKV</p>
     <h1>Alternative Research Compass</h1>
-    <p class="intro">
-      Powerd by Petters prejudices .
-    </p>
+    <p class="intro">Powered by Petter’s prejudices.</p>
 
     <section class="start-card" id="start-page" aria-labelledby="start-heading">
       <h2 id="start-heading">Ready to find your research profile?</h2>
       <p>
         Choose the answer that feels most like you. At the end, you’ll get a
-        research profile, an alternative research idea, and a Julbord
-        conversation starter.
+        research profile, an alternative research idea for next year, and
+        conversation starters for tonight’s Julbord.
       </p>
       <button class="start-button" id="start-button" type="button">
         Start the quiz
@@ -362,13 +361,13 @@
         question: "When choosing a research question, you usually…",
         answers: [
           { text: "Start with what your field says is important.", type: "institution" },
-          { text: "Combine a few random MKV buzzwords: mediatization, datafication, temporality, public media, etc.…", type: "curious" },
+          { text: "Combine random MKV buzzwords such as mediatization, datafication, temporality, and public media.", type: "curious" },
           { text: "Follow a very specific curiosity you’ve had since yesterday morning.", type: "independent" },
-          { text: "On the plane you operate, you don’t choose the research questions - the research question chooses you!", type: "chaos" }
+          { text: "On the plane you operate, you don’t choose the research questions—the research questions choose you!", type: "chaos" }
         ]
       },
       {
-        question: "At the Djurönäset kick-off, if somebody asks you to bring “some Coke” to the sauna, you bring…",
+        question: "At the Djurönäset kick-off, if somebody asks you to bring “Coke” to the sauna, you bring…",
         answers: [
           { text: "Coca-Cola.", type: "institution" },
           { text: "Pepsi.", type: "curious" },
@@ -381,17 +380,17 @@
         answers: [
           { text: "Too risky! I prefer a clear plan and a likely result.", type: "institution" },
           { text: "Interesting, if there’s a sensible way to test it.", type: "collaborative" },
-          { text: "Like how I always do research: head-first!", type: "chaos" },
-          { text: "Well, that’s the title of my unpublished auto-biography.", type: "independent" }
+          { text: "Like how I always do research: headfirst!", type: "chaos" },
+          { text: "Well, that’s the title of my unpublished autobiography.", type: "independent" }
         ]
       },
       {
         question: "When faced with an ethical dilemma in your research, you…",
         answers: [
-          { text: "Follow Södertörns and VR:s ethics guidelines and seek advice if you’re unsure.", type: "institution" },
-          { text: "Discuss it with some senior reseracher (Staffan, Patrik or Göran) and adjust.", type: "community" },
+          { text: "Follow the ethics guidelines of Södertörn University and the Swedish Research Council, and seek advice if you’re unsure.", type: "institution" },
+          { text: "Discuss it with a senior researcher (Staffan, Patrik, or Göran) and adjust your approach.", type: "community" },
           { text: "Say, “It’s easier to ask forgiveness than permission,” and go ahead anyway.", type: "chaos" },
-          { text: "Using telepathy I ask the data what it thinks.", type: "community" }
+          { text: "Use telepathy to ask the data what it thinks.", type: "community" }
         ]
       },
       {
@@ -406,10 +405,10 @@
       {
         question: "At MKV’s Research Day, if someone challenges your research method, you…",
         answers: [
-          { text: "Explain why it’s standard practice. (You are never wrong).", type: "institution" },
+          { text: "Explain why it’s standard practice. (You are never wrong.)", type: "institution" },
           { text: "Consider whether their criticism could improve the study.", type: "collaborative" },
-          { text: "Start crying (but only as as a distraction)", type: "highRisk" }
-          { text: "Start putting together a voodoo doll of the commenter.", type: "chaos" },
+          { text: "Start crying—but only as a distraction.", type: "highRisk" },
+          { text: "Start putting together a voodoo doll of the commenter.", type: "chaos" }
         ]
       },
       {
@@ -417,7 +416,7 @@
         answers: [
           { text: "Nothing. My mind is laser-focused as it is.", type: "institution" },
           { text: "A playlist with everything from Zara Larsson to Christer Sjögren.", type: "independent" },
-          { text: "My inner monologue, doubting everything..", type: "community" },
+          { text: "My inner monologue, doubting everything…", type: "community" },
           { text: "A field recording I made of animals fighting.", type: "chaos" }
         ]
       },
@@ -426,8 +425,8 @@
         answers: [
           { text: "I’d rather wait until it’s ready for publication.", type: "institution" },
           { text: "I’m happy to share a draft with my trusted MKV colleagues.", type: "collaborative" },
-          { text: "Well, if I didn’t share my unfinished work, I’d have nothing to share...", type: "curious" },
-          { text: "For the bennefit of my colleagues’ health, HR has asked me not to share my research anymoree.", type: "chaos" }
+          { text: "Well, if I didn’t share my unfinished work, I’d have nothing to share…", type: "curious" },
+          { text: "For the benefit of my colleagues’ health, HR has asked me not to share my research anymore.", type: "chaos" }
         ]
       },
       {
@@ -454,31 +453,31 @@
       institution: {
         title: "Positivist Square",
         description:
-          " Well, your are as conventional as they get. Always a clear plan and sound methods. So in order to be really you need to go surrealistically alternative. Start with doing some magical mushrooms at the julbord tought, it might lead you somewhere.",
+          "Well, you’re as conventional as they get: always a clear plan and sound methods. To really challenge yourself, you need to go surrealistically alternative. Try imagining a surreal Julbord—it might lead you somewhere.",
         alternativeResearch:
-          "Something ocult, like participatary reseach on werewolves, or if the sound of a notification can make people believe a phone is haunted?.",
+          "Something occult, like participatory research on werewolves, or a study of whether the sound of a notification can make people believe their phone is haunted.",
         julbordTopics: [
           "Is there a cure for being boring? Asking for a friend."
         ]
       },
 
       collaborative: {
-        title: "MKV personified",
+        title: "MKV Personified",
         description:
-          "You are slightly alternative person doing slightly alternative research, but super self-aware of every move. You need to step outside your political-correctness comfort zone to do something alternative",
+          "You’re a slightly alternative person doing slightly alternative research, but you’re super self-aware about every move. You need to step outside your politically correct comfort zone to do something truly alternative.",
         alternativeResearch:
-          "A commemorative volume on sexist fart jokes, or anything related to business administration",
+          "A commemorative volume on sexist fart jokes, or anything related to business administration.",
         julbordTopics: [
-          "Which extinct animal do you think would’ve adapted best to Flemingsberg?"
+          "Which extinct animal do you think would have adapted best to Flemingsberg?"
         ]
       },
 
       curious: {
-        title: "The Shinx of Södertörn",
+        title: "The Sphinx of Södertörn",
         description:
-          "Ypu are stuckl. You take unusual routes, but often walk in circles and end up back where you started — which is Primus. To be alternartive, you need to leave campus",
+          "You’re stuck. You take unusual routes, but often walk in circles and end up back where you started—which is Primus. To be more alternative, you need to leave campus.",
         alternativeResearch:
-          "Run secret experiments on loved ones using magnets.",
+          "Run secret experiments on your loved ones using magnets.",
         julbordTopics: [
           "If your search history were archived after you died, what would future media scholars misunderstand about you?"
         ]
@@ -487,18 +486,18 @@
       chaos: {
         title: "The Primus Angel of Chaos",
         description:
-          "Behold! A truly unique sprit! You bring unpredictable energy to research life and Primus. To be more alternative, you might need to be a bit more… normal. Tightly scoped project, clear reserachquestion, and so on.",
+          "Behold! A truly unique spirit! You bring unpredictable energy to research life and Primus. To be more alternative, you might need to be a bit more… normal. A tightly scoped project, a clear research question, and so on.",
         alternativeResearch:
-          "Write the keywords 'media', 'public', 'Baltics' or 'Russia' into Chat-GPT and take it from there.",
+          "Write the keywords “media,” “public,” “Baltics,” or “Russia” into ChatGPT and take it from there.",
         julbordTopics: [
-          "If you where kidnaped by a famous media schoolar, who to you think it would be?"
+          "If you were kidnapped by a famous media scholar, who do you think it would be?"
         ]
       },
 
       community: {
         title: "The Chameleon of Flemingsberg",
         description:
-          "You adapt and change shape to suit your surroundings at MKV and Södertörn. It’s hard to pin you down—which is a strength in its own way—but hard to say what would be alternative",
+          "You adapt and change shape to suit your surroundings at MKV and Södertörn. It’s hard to pin you down—which is a strength in its own way—but it’s also hard to say what would be alternative for you.",
         alternativeResearch:
           "Will people trust a news story more if it’s delivered by Jesus?",
         julbordTopics: [
@@ -507,24 +506,24 @@
       },
 
       independent: {
-        title: "CBEES / ÖSS junkie",
+        title: "CBEES / ÖSS Junkie",
         description:
-          "You claim to follow your own questions, but you go where the funding leads you. To be alternative, you need to look into some other funding",
+          "You claim to follow your own questions, but you go where the funding leads you. To be more alternative, you need to look into other sources of funding.",
         alternativeResearch:
-          "Crowdfunding research into whether older people choose dogs that look like them—or eventually end up looking like their dogs.?",
+          "Crowdfunding research into whether older people choose dogs that look like them—or eventually end up looking like their dogs.",
         julbordTopics: [
-          "If a deepfake of a dead celebrity could teach a MKV-couse; what vouse and what dead celibriy?"
+          "If a deepfake of a dead celebrity could teach an MKV course, what course would it teach, and which dead celebrity would you choose?"
         ]
       },
 
       highRisk: {
         title: "The Attention Hog",
         description:
-          "You have ambitious questions and do bold experiments - bot mostly for show. As long as you are the talk of ECREA, you will do pretty much anything. So alternative for you, is going small",
+          "You have ambitious questions and do bold experiments—but mostly for show. As long as you’re the talk of ECREA, you’ll do pretty much anything. For you, being alternative means going small.",
         alternativeResearch:
           "Run a modest pilot to find out which fruit tastes best when you’re crying.",
         julbordTopics: [
-          "Which article title of on of your collegus would you tattoo on your forearm?"
+          "Which article title by one of your colleagues would you tattoo on your forearm?"
         ]
       }
     };
