@@ -1,3 +1,4 @@
+```html
 <!DOCTYPE html>
 <html lang="en">
 <head>
@@ -314,4 +315,323 @@
       </div>
 
       <div class="result-section">
-        <h3>Julbord conversation starters
+        <h3>Julbord conversation starters</h3>
+        <ul id="conversation-starters"></ul>
+      </div>
+
+      <button class="restart-button" id="restart-button" type="button">
+        Start again
+      </button>
+    </section>
+  </main>
+
+  <script>
+    const questions = [
+      {
+        question: "When choosing a research question, you usually…",
+        answers: [
+          { text: "Start with what your field says is important.", type: "institution" },
+          { text: "Combine a few random MKV buzzwords: mediatization, datafication, temporality, public media…", type: "curious" },
+          { text: "Follow a very specific curiosity you’ve had since yesterday.", type: "independent" },
+          { text: "On the plane I operate, you don’t choose the research questions—they choose you!", type: "chaos" }
+        ]
+      },
+      {
+        question: "At the Djurönäset kick-off, if somebody asks you to bring “some Coke” to the sauna, you bring…",
+        answers: [
+          { text: "Coca-Cola.", type: "institution" },
+          { text: "Pepsi.", type: "curious" },
+          { text: "Cocaine.", type: "highRisk" },
+          { text: "The body of the late Texas governor Richard Coke (1829–1897).", type: "chaos" }
+        ]
+      },
+      {
+        question: "A research project with “uncertain outcomes” sounds…",
+        answers: [
+          { text: "Too risky! I prefer a clear plan and a likely result.", type: "institution" },
+          { text: "Interesting, if there’s a sensible way to test it.", type: "collaborative" },
+          { text: "Like how I always do research: head-first!", type: "chaos" },
+          { text: "*Sigh*. That’s the title of my unpublished autobiography.", type: "independent" }
+        ]
+      },
+      {
+        question: "When faced with an ethical dilemma in your research, you…",
+        answers: [
+          { text: "Follow your institution’s ethics guidelines and seek advice if you’re unsure.", type: "institution" },
+          { text: "Discuss it with the people affected and adjust the research together.", type: "community" },
+          { text: "Say, “It’s easier to ask forgiveness than permission,” and go ahead anyway.", type: "chaos" },
+          { text: "Ask the data what it thinks—and respect its boundaries.", type: "openNotebook" }
+        ]
+      },
+      {
+        question: "What is your preferred reference manager?",
+        answers: [
+          { text: "Zotero.", type: "institution" },
+          { text: "EndNote.", type: "collaborative" },
+          { text: "My co-authors.", type: "openNotebook" },
+          { text: "Flashback Forum.", type: "chaos" }
+        ]
+      },
+      {
+        question: "At MKV’s Research Day, if someone challenges your research method, you…",
+        answers: [
+          { text: "Explain why it’s standard practice. You are not wrong.", type: "institution" },
+          { text: "Consider whether their criticism could improve the study.", type: "collaborative" },
+          { text: "Hide under the table.", type: "chaos" },
+          { text: "As a distraction, start laughing your most sinister clown laugh.", type: "chaos" }
+        ]
+      },
+      {
+        question: "When writing an article, what do you listen to?",
+        answers: [
+          { text: "Nothing. My mind is laser-focused as it is.", type: "institution" },
+          { text: "Pulsating, intense beats.", type: "independent" },
+          { text: "A playlist that jumps from chanting monks to 90s pop.", type: "community" },
+          { text: "A field recording I made of animals fighting.", type: "chaos" }
+        ]
+      },
+      {
+        question: "How do you feel about sharing unfinished research at MKV’s Research Day?",
+        answers: [
+          { text: "I’d rather wait until it’s ready for publication.", type: "institution" },
+          { text: "I’m happy to share a draft with trusted colleagues.", type: "collaborative" },
+          { text: "If I didn’t share unfinished work, I’d have nothing to share.", type: "openNotebook" },
+          { text: "For my colleagues’ health, HR has asked me not to share my research.", type: "chaos" }
+        ]
+      },
+      {
+        question: "If you were handling the 40 million kronor in Centre of Excellence funding heading to MKV from the Swedish Research Council, you could…",
+        answers: [
+          { text: "Follow the approved plan, investing in the research, people, and infrastructure it promises.", type: "institution" },
+          { text: "Set aside some funding for bold, unconventional research that still fits MKV’s mission.", type: "highRisk" },
+          { text: "Put it in a hidden Cayman Islands account… for “safekeeping.”", type: "chaos" },
+          { text: "Build “Excellence of Center”: an arena focused on how excellent the chocolate bar Center is.", type: "community" }
+        ]
+      },
+      {
+        question: "Thinking about the past month, how has research been going for you?",
+        answers: [
+          { text: "Productive and on track, as usual.", type: "institution" },
+          { text: "Challenging and full of setbacks, as usual.", type: "collaborative" },
+          { text: "I’ve been spending too much time stealing cars and robbing drug dealers in GTA VI.", type: "chaos" },
+          { text: "I’ve been spending too much time stealing cars and robbing drug dealers, as usual.", type: "chaos" }
+        ]
+      }
+    ];
+
+    const results = {
+      institution: {
+        title: "Positivist Square",
+        description:
+          " Well, your are as conventional as they get. Always a clear plan and sound methods.  S0 in order to be really you need to go surrealistically alternative. Start with doing some magical mushrooms at the julbord tought, it might lead you somewhere.",
+        alternativeResearch:
+          "Some topics to explore could be Tinder for alchemist, Spanish werewolves, or historical farts.",
+        julbordTopics: [
+          "Is there a cure for being boring? Asking for a friend.",
+          "If MKV had an alternative Alternative Research Day, do you thing I’d be the keynote speaker?"
+        ]
+      },
+
+      collaborative: {
+        title: "MKV = Mediocre, Kinda Vaguely-Edgy",
+        description:
+          "You’re MKV personified: a slightly alternative person doing slightly alternative research, but super self-aware of every move. It’s time to live a little!",
+        alternativeResearch:
+          "Step outside your political-correctness comfort zone. You could do normative research on sexist fart humour, the American Pie film series, or business administration.",
+        julbordTopics: [
+          "Which extinct animal do you think would’ve adapted best to Flemingsberg?"
+        ]
+      },
+
+      curious: {
+        title: "The Self-Aware Södertörn Scholar",
+        description:
+          "You take unusual routes, but often walk in circles and end up back where you started—which is Södertörn.",
+        alternativeResearch:
+          "Run a harmless, consent-based experiment on someone who’s in on it. Maybe try using magnets.",
+        julbordTopics: [
+          "Is there really a difference between inductive and deductive research?",
+          "If your search history were archived after you died, what would future media scholars misunderstand about you?"
+        ]
+      },
+
+      chaos: {
+        title: "Academic Angel of Chaos",
+        description:
+          "Behold! A truly unique sprit! You bring unpredictable energy to research life. To be more alternative, you might need to be a bit more… normal.",
+        alternativeResearch:
+          "Try a tightly scoped project: one clear question, one method, and a short timeline. Who knows? You might actually get some real funding for it.",
+        julbordTopics: [
+          "What is you favourite normal thing?"
+        ]
+      },
+
+      community: {
+        title: "The Chameleon of Flemingsberg",
+        description:
+          "You adapt and change shape to suit your surroundings. It’s hard to pin you down—which is a strength in its own way.",
+        alternativeResearch:
+          "Try a theory-led project using existing texts, archives, or datasets. Reflect on what this approach reveals—and what it leaves out.",
+        julbordTopics: [
+          "How many people would it take to recreate the intro to The Who’s “Baba O’Riley” using only farts?"
+        ]
+      },
+
+      independent: {
+        title: "The Pretentious Postdoc of Primus",
+        description:
+          "You are a post-doc - either fo real or in spirit. You claim to follow your own questions, but you actually lack academic routines altogether.",
+        alternativeResearch:
+          "Try something a little more structured, with regular check-ins and decisions made together with a research team. As for research; you you could study how ghosts go viral on TikTok.",
+        julbordTopics: [
+          "If a deepfake of a dead celebrity could trach a MKV-couse; what vouse and what dead celibriy?"
+        ]
+      },
+
+      highRisk: {
+        title: "High-Risk Explorer",
+        description:
+          "You’re drawn to ambitious questions and bold experiments. Uncertainty doesn’t put you off—it’s part of the appeal.",
+        alternativeResearch:
+          "Run a modest pilot or replication first: test one assumption with a low-risk method, then let the evidence guide your next step.",
+        julbordTopics: [
+          "Which research question would you have tattooed on your forearm?"
+        ]
+      }
+    };
+
+    const selections = Array(questions.length).fill(null);
+
+    const quizElement = document.getElementById("quiz");
+    const resultElement = document.getElementById("result");
+    const questionElement = document.getElementById("question");
+    const answersElement = document.getElementById("answers");
+    const questionCountElement = document.getElementById("question-count");
+    const progressPercentElement = document.getElementById("progress-percent");
+    const progressFillElement = document.getElementById("progress-fill");
+    const progressTrackElement = document.querySelector('[role="progressbar"]');
+    const backButton = document.getElementById("back-button");
+    const nextButton = document.getElementById("next-button");
+    const restartButton = document.getElementById("restart-button");
+
+    let currentQuestion = 0;
+
+    function updateProgress() {
+      const answeredCount = selections.filter(
+        selection => selection !== null
+      ).length;
+      const percentage = Math.round(
+        (answeredCount / questions.length) * 100
+      );
+
+      questionCountElement.textContent =
+        `Question ${currentQuestion + 1} of ${questions.length}`;
+      progressPercentElement.textContent = `${percentage}% complete`;
+      progressFillElement.style.width = `${percentage}%`;
+      progressTrackElement.setAttribute("aria-valuenow", answeredCount);
+    }
+
+    function renderQuestion() {
+      const current = questions[currentQuestion];
+
+      questionElement.textContent = current.question;
+      answersElement.replaceChildren();
+
+      current.answers.forEach((answer, answerIndex) => {
+        const button = document.createElement("button");
+        button.type = "button";
+        button.className = "answer";
+        button.textContent = answer.text;
+        button.setAttribute(
+          "aria-pressed",
+          String(selections[currentQuestion] === answerIndex)
+        );
+
+        button.addEventListener("click", () => {
+          selections[currentQuestion] = answerIndex;
+          renderQuestion();
+        });
+
+        answersElement.appendChild(button);
+      });
+
+      backButton.disabled = currentQuestion === 0;
+      nextButton.disabled = selections[currentQuestion] === null;
+      nextButton.textContent =
+        currentQuestion === questions.length - 1
+          ? "See my result"
+          : "Next";
+
+      updateProgress();
+    }
+
+    function showResult() {
+      const scores = Object.fromEntries(
+        Object.keys(results).map(type => [type, 0])
+      );
+
+      selections.forEach((answerIndex, questionIndex) => {
+        const answer = questions[questionIndex].answers[answerIndex];
+        scores[answer.type] += 1;
+      });
+
+      const highestScore = Math.max(...Object.values(scores));
+      const tiedProfiles = Object.keys(scores).filter(
+        type => scores[type] === highestScore
+      );
+      const winner =
+        tiedProfiles[Math.floor(Math.random() * tiedProfiles.length)];
+      const profile = results[winner];
+
+      document.getElementById("result-title").textContent = profile.title;
+      document.getElementById("result-description").textContent =
+        profile.description;
+      document.getElementById("alternative-research").textContent =
+        profile.alternativeResearch;
+
+      const startersList = document.getElementById("conversation-starters");
+      startersList.replaceChildren();
+
+      profile.julbordTopics.forEach(topic => {
+        const item = document.createElement("li");
+        item.textContent = topic;
+        startersList.appendChild(item);
+      });
+
+      quizElement.hidden = true;
+      resultElement.hidden = false;
+      window.scrollTo({ top: 0, behavior: "smooth" });
+    }
+
+    backButton.addEventListener("click", () => {
+      if (currentQuestion > 0) {
+        currentQuestion -= 1;
+        renderQuestion();
+      }
+    });
+
+    nextButton.addEventListener("click", () => {
+      if (selections[currentQuestion] === null) return;
+
+      if (currentQuestion === questions.length - 1) {
+        showResult();
+      } else {
+        currentQuestion += 1;
+        renderQuestion();
+      }
+    });
+
+    restartButton.addEventListener("click", () => {
+      selections.fill(null);
+      currentQuestion = 0;
+      resultElement.hidden = true;
+      quizElement.hidden = false;
+      renderQuestion();
+      window.scrollTo({ top: 0, behavior: "smooth" });
+    });
+
+    renderQuestion();
+  </script>
+</body>
+</html>
+```
