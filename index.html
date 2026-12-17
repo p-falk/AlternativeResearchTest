@@ -218,31 +218,31 @@
 
   <script>
     const questions = [
-      {
-        question: "A research project with “uncertain outcomes” sounds…",
+           {
+        question: "When choosing a research question, you usually…",
         answers: [
-          { text: "Too risky! I prefer a clear plan and a likely result.", type: "institution" },
-          { text: "Interesting, if there’s a sensible way to test it.", type: "collaborative" },
-          { text: "Like how I always do research. Head-first!", type: "highRisk" },
-          { text: "Sigh. That’s the title of my autobiography.", type: "chaos" }
+          { text: "Start with what your field says is important.", type: "institution" },
+          { text: "Combine a few random MKV buzzwords: mediatization, datafication, temporality, public media…", type: "curious" },
+          { text: "Follow a very specific curiosity you’ve had since yesterday.", type: "independent" },
+          { text: "On the plane i operate, you don't choose the research questions - it chooses you!", type: "chaos" }
         ]
       },
       {
         question: "At the Djurönäset kick-off, if somebody asks you to bring “some Coke” to the sauna, you bring…",
         answers: [
           { text: "Coca-Cola.", type: "institution" },
-          { text: "Pepsi-Cola.", type: "curious" },
+          { text: "Pepsi.", type: "curious" },
           { text: "Cocaine.", type: "highRisk" },
           { text: "The body of the late Texas Governor Richard Coke (1829–1897).", type: "chaos" }
         ]
       },
-      {
-        question: "When choosing a research question, you usually…",
+        {
+        question: "A research project with “uncertain outcomes” sounds…",
         answers: [
-          { text: "Start with what your field says is important.", type: "institution" },
-          { text: "Combine a few random MKV buzzwords: mediatization, datafication, temporality, public media…", type: "curious" },
-          { text: "Follow a very specific curiosity you’ve had since yesterday.", type: "independent" },
-          { text: "The research questions choose me!", type: "chaos" }
+          { text: "Too risky! I prefer a clear plan and a likely result.", type: "institution" },
+          { text: "Interesting, if there’s a sensible way to test it.", type: "collaborative" },
+          { text: "Like how I always do research. Head-first!", type: "chaos" },
+          { text: "*Sigh*. That’s the title of my unpublished autobiography.", type: "independent" }
         ]
       },
       {
@@ -259,7 +259,7 @@
         answers: [
           { text: "Zotero.", type: "institution" },
           { text: "EndNote.", type: "collaborative" },
-          { text: "My co-authors.", type: "collaborative" },
+          { text: "My co-authors.", type: "openNotebook" },
           { text: "Flashback Forum.", type: "chaos" }
         ]
       },
@@ -305,93 +305,103 @@
           { text: "Productive and on track, as usual.", type: "institution" },
           { text: "Challenging and full of setbacks, as usual.", type: "collaborative" },
           { text: "I’ve been spending too much time stealing cars and robbing drug dealers in GTA VI.", type: "chaos" },
-          { text: "I’ve been spending too much time stealing cars and robbing drug dealers.", type: "chaos" }
+          { text: "I’ve been spending too much time stealing cars and robbing drug dealers (as usual).", type: "chaos" }
         ]
       }
     ];
 
-    const results = {
-      institution: {
-        title: "Careful Institution-Builder",
-        description: "You value a clear plan, sound methods, and research structures that can stand up to scrutiny. You keep the project on track—and know where the guidelines are.",
-        alternativeResearch: "Try an exploratory, participant-led project. Start with a broad question, let participants help shape the method, and leave room for unexpected findings.",
-        julbordTopics: [
-          "Which research rule would you redesign if you could?",
-          "What’s the most unexpected thing you’ve learned this year?",
-          "If the department had a completely different research day, what would it look like?"
-        ]
-      },
-      collaborative: {
-        title: "Collaborative Trouble-Shooter",
-        description: "You think research gets better when people compare notes, challenge assumptions, and help solve problems together.",
-        alternativeResearch: "Try a small solo study. Make the key decisions yourself, then reflect on how working independently affects your process and conclusions.",
-        julbordTopics: [
-          "What’s a research task you prefer doing alone?",
-          "Which unlikely pair of fields should collaborate?",
-          "What’s the best piece of advice a colleague gave you this year?"
-        ]
-      },
-      curious: {
-        title: "Curiosity-Led Maverick",
-        description: "Your ideas take unusual routes, often sparked by a question nobody else thought to ask. You’re happiest when there’s room to explore.",
-        alternativeResearch: "Pick a familiar, well-studied question and carefully replicate an existing study—same question, established method, no detours.",
-        julbordTopics: [
-          "What everyday thing would you study if time and funding were no object?",
-          "Which research buzzword should be retired—or brought back?",
-          "What strange question turned out to be genuinely interesting?"
-        ]
-      },
-      chaos: {
-        title: "Academic Chaos Agent",
-        description: "You bring unpredictable energy to research life. Plans may wobble, but the stories—and the ideas—are never boring.",
-        alternativeResearch: "Try a tightly scoped project: one clear question, one method, a short timeline, and a written plan before you begin.",
-        julbordTopics: [
-          "What’s a funny, harmless mishap from your research year?",
-          "If your year in research had a title, what would it be?",
-          "What’s one plan you’re looking forward to next year?"
-        ]
-      },
-      community: {
-        title: "Community-Rooted Researcher",
-        description: "You care about who research is for and who gets to shape it. You want the people affected to have a real say in the work.",
-        alternativeResearch: "Try a theory-led project using existing texts, archives, or datasets. Reflect on what this approach reveals—and what it leaves out.",
-        julbordTopics: [
-          "What makes research useful beyond the university?",
-          "What local issue deserves more thoughtful attention?",
-          "How can researchers share findings in ways people want to read?"
-        ]
-      },
-      openNotebook: {
-        title: "Open-Notebook Researcher",
-        description: "You’re willing to show the work in progress, share what you’re learning, and treat research materials with care.",
-        alternativeResearch: "Try a project with a narrow audience and a private working process, while considering what should remain confidential and why.",
-        julbordTopics: [
-          "What’s something you changed your mind about this year?",
-          "When is it useful to share work in progress—and when is it better to wait?",
-          "What did you learn from a project that didn’t go to plan?"
-        ]
-      },
-      independent: {
-        title: "Independent Scholar",
-        description: "You follow your own questions and value the freedom to work beyond familiar academic routines.",
-        alternativeResearch: "Join a structured, co-designed project with shared goals, regular check-ins, and decisions made together with a research team.",
-        julbordTopics: [
-          "What makes a good research team for you?",
-          "What would you want a new colleague to know about your field?",
-          "What’s one academic tradition you’d happily keep?"
-        ]
-      },
-      highRisk: {
-        title: "High-Risk Explorer",
-        description: "You’re drawn to ambitious questions and bold experiments. Uncertainty doesn’t put you off—it’s part of the appeal.",
-        alternativeResearch: "Run a modest pilot or replication first: test one assumption with a low-risk method, then let the evidence guide the next step.",
-        julbordTopics: [
-          "What bold idea would you pursue with a small, flexible grant?",
-          "What’s a risk that paid off in your work?",
-          "Which research question would you love to see someone tackle?"
-        ]
-      }
-    };
+const questions = [
+  {
+    question: "When choosing a research question, you usually…",
+    answers: [
+      { text: "Start with what your field says is important.", type: "institution" },
+      { text: "Combine a few random MKV buzzwords: mediatization, datafication, temporality, public media…", type: "curious" },
+      { text: "Follow a very specific curiosity you’ve had since yesterday.", type: "independent" },
+      { text: "On the plane I operate, you don’t choose the research questions—they choose you!", type: "chaos" }
+    ]
+  },
+  {
+    question: "At the Djurönäset kick-off, if somebody asks you to bring “some Coke” to the sauna, you bring…",
+    answers: [
+      { text: "Coca-Cola.", type: "institution" },
+      { text: "Pepsi.", type: "curious" },
+      { text: "Cocaine.", type: "highRisk" },
+      { text: "The body of the late Texas governor Richard Coke (1829–1897).", type: "chaos" }
+    ]
+  },
+  {
+    question: "A research project with “uncertain outcomes” sounds…",
+    answers: [
+      { text: "Too risky! I prefer a clear plan and a likely result.", type: "institution" },
+      { text: "Interesting, if there’s a sensible way to test it.", type: "collaborative" },
+      { text: "Like how I always do research: head-first!", type: "chaos" },
+      { text: "Sigh. That’s the title of my unpublished autobiography.", type: "independent" }
+    ]
+  },
+  {
+    question: "When faced with an ethical dilemma in your research, you…",
+    answers: [
+      { text: "Follow your institution’s ethics guidelines and seek advice if you’re unsure.", type: "institution" },
+      { text: "Discuss it with the people affected and adjust the research together.", type: "community" },
+      { text: "Say, “It’s easier to ask forgiveness than permission,” and go ahead anyway.", type: "chaos" },
+      { text: "Ask the data what it thinks—and respect its boundaries.", type: "openNotebook" }
+    ]
+  },
+  {
+    question: "What is your preferred reference manager?",
+    answers: [
+      { text: "Zotero.", type: "institution" },
+      { text: "EndNote.", type: "collaborative" },
+      { text: "My co-authors.", type: "openNotebook" },
+      { text: "Flashback Forum.", type: "chaos" }
+    ]
+  },
+  {
+    question: "At MKV’s Research Day, if someone challenges your research method, you…",
+    answers: [
+      { text: "Explain why it’s standard practice. You are not wrong.", type: "institution" },
+      { text: "Consider whether their criticism could improve the study.", type: "collaborative" },
+      { text: "Hide under the table.", type: "chaos" },
+      { text: "As a distraction, start laughing your most sinister clown laugh.", type: "chaos" }
+    ]
+  },
+  {
+    question: "When writing an article, what do you listen to?",
+    answers: [
+      { text: "Nothing. My mind is laser-focused as it is.", type: "institution" },
+      { text: "Pulsating, intense beats.", type: "independent" },
+      { text: "A playlist that jumps from chanting monks to 90s pop.", type: "community" },
+      { text: "A field recording I made of animals fighting.", type: "chaos" }
+    ]
+  },
+  {
+    question: "How do you feel about sharing unfinished research at MKV’s Research Day?",
+    answers: [
+      { text: "I’d rather wait until it’s ready for publication.", type: "institution" },
+      { text: "I’m happy to share a draft with trusted colleagues.", type: "collaborative" },
+      { text: "If I didn’t share unfinished work, I’d have nothing to share.", type: "openNotebook" },
+      { text: "For my colleagues’ health, HR has asked me not to share my research.", type: "chaos" }
+    ]
+  },
+  {
+    question: "If you were handling the 40 million kronor in Centre of Excellence funding heading to MKV from the Swedish Research Council, you could…",
+    answers: [
+      { text: "Follow the approved plan, investing in the research, people, and infrastructure it promises.", type: "institution" },
+      { text: "Set aside some funding for bold, unconventional research that still fits MKV’s mission.", type: "highRisk" },
+      { text: "Put it in a hidden Cayman Islands account… for “safekeeping.”", type: "chaos" },
+      { text: "Build “Excellence of Center”: an arena focused on how excellent the chocolate bar Center is.", type: "community" }
+    ]
+  },
+  {
+    question: "Thinking about the past month, how has research been going for you?",
+    answers: [
+      { text: "Productive and on track, as usual.", type: "institution" },
+      { text: "Challenging and full of setbacks, as usual.", type: "collaborative" },
+      { text: "I’ve been spending too much time stealing cars and robbing drug dealers in GTA VI.", type: "chaos" },
+      { text: "I’ve been spending too much time stealing cars and robbing drug dealers, as usual.", type: "chaos" }
+    ]
+  }
+];
 
     const content = document.getElementById("quiz-content");
     const countLabel = document.getElementById("question-count");
